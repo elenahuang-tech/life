@@ -31,6 +31,9 @@
     .serif { font-family: 'Noto Serif TC', serif; }
     .clear-card { background: #FFFFFF; border: 2px solid #CFC0AC; box-shadow: 0 3px 12px rgba(23,17,13,0.06); }
     .nav-btn.active, .m-btn.active { background-color: #C85A32; color: #FFFFFF; font-weight: 700; }
+    .cal-cell { min-height: 64px; transition: all 0.15s; }
+    .cal-cell:hover { border-color: #C85A32; background-color: #FFFDF9; }
+    .cal-cell.selected { border-color: #C85A32; background-color: #FDF3EE; box-shadow: inset 0 0 0 1px #C85A32; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
@@ -44,8 +47,8 @@
         <p class="text-xs sm:text-sm font-semibold text-cocoa-700 mt-1">輸入自訂的專屬同步密碼，電腦與手機即刻自動同步</p>
       </div>
       <div class="text-left space-y-1.5">
-        <label class="block text-xs font-extrabold text-cocoa-800">專屬同步密碼（請自訂一組英數字，兩台裝置輸入相同密碼即可）</label>
-        <input id="pinInput" type="password" placeholder="例如：grace2026" class="w-full px-4 py-3 rounded-xl bg-oat-100 border-2 border-oat-300 text-base font-bold focus:outline-none focus:border-terracotta-500">
+        <label class="block text-xs font-extrabold text-cocoa-800">專屬同步密碼</label>
+        <input id="pinInput" type="password" placeholder="請輸入你的同步密碼" class="w-full px-4 py-3 rounded-xl bg-oat-100 border-2 border-oat-300 text-base font-bold focus:outline-none focus:border-terracotta-500">
       </div>
       <button onclick="connectCloud()" id="connectBtn" class="w-full py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-extrabold shadow-md transition">
         ☁️ 登入並開啟雲端同步
@@ -65,21 +68,21 @@
     </div>
     <nav class="hidden md:flex flex-col p-3 space-y-1.5">
       <button onclick="switchTab('mood')" data-tab="mood" class="nav-btn active px-4 py-2.5 rounded-xl text-sm text-left font-bold">🌤️ 心情與感恩月曆</button>
+      <button onclick="switchTab('prayer')" data-tab="prayer" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">🙏 代禱與應允見證</button>
       <button onclick="switchTab('memorize')" data-tab="memorize" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">📖 背經記錄庫</button>
       <button onclick="switchTab('meditation')" data-tab="meditation" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">✨ 經文默想靈感</button>
       <button onclick="switchTab('breakthrough')" data-tab="breakthrough" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">🌱 生命突破操練</button>
       <button onclick="switchTab('pastoral')" data-tab="pastoral" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">🤝 牧養關懷與相簿</button>
-      <button onclick="switchTab('prayer')" data-tab="prayer" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">🙏 為人代禱牆</button>
       <button onclick="switchTab('sermon')" data-tab="sermon" class="nav-btn px-4 py-2.5 rounded-xl text-sm text-left font-bold">🎙️ 講道筆記與 QT</button>
     </nav>
   </aside>
 
   <!-- 手機底部導航列 -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t-2 border-oat-300 grid grid-cols-5 z-40 text-[11px] font-bold">
-    <button onclick="switchTab('mood')" data-tab="mood" class="m-btn active py-2.5 flex flex-col items-center"><span>🌤️</span><span>心情</span></button>
+    <button onclick="switchTab('mood')" data-tab="mood" class="m-btn active py-2.5 flex flex-col items-center"><span>🌤️</span><span>月曆</span></button>
+    <button onclick="switchTab('prayer')" data-tab="prayer" class="m-btn py-2.5 flex flex-col items-center"><span>🙏</span><span>代禱</span></button>
     <button onclick="switchTab('memorize')" data-tab="memorize" class="m-btn py-2.5 flex flex-col items-center"><span>📖</span><span>背經</span></button>
     <button onclick="switchTab('pastoral')" data-tab="pastoral" class="m-btn py-2.5 flex flex-col items-center"><span>🤝</span><span>牧養</span></button>
-    <button onclick="switchTab('prayer')" data-tab="prayer" class="m-btn py-2.5 flex flex-col items-center"><span>🙏</span><span>代禱</span></button>
     <button onclick="switchTab('sermon')" data-tab="sermon" class="m-btn py-2.5 flex flex-col items-center"><span>🎙️</span><span>講道QT</span></button>
   </nav>
 
@@ -103,16 +106,23 @@
     let currentTab = 'mood';
     let isRemoteUpdating = false;
 
+    // 月曆與代禱檢視狀態
+    const todayStr = new Date().toISOString().split('T')[0];
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth(); // 0-11
+    let selectedCalDate = todayStr;
+    let prayerFilter = 'ALL'; // ALL | ACTIVE | ANSWERED
+
     const defaultState = {
-      moodLogs: [{ id: 'm1', date: new Date().toISOString().split('T')[0], mood: '🌿 平靜安穩', gratitude: '感謝神賜下安靜親近祂的時刻。' }],
+      moodLogs: [{ id: 'm1', date: todayStr, mood: '🌿 平靜安穩', gratitude: '感謝神賜下安靜親近祂的時刻。' }],
       memorize: [{ id: 'v1', ref: '腓立比書 4:6-7', text: '應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。', count: 3 }],
-      meditations: [{ id: 'med1', date: new Date().toISOString().split('T')[0], ref: '馬可福音 4:39', title: '在風浪中先求主裡的安息', insight: '主就在同一條船上，祂掌管風浪。' }],
+      meditations: [{ id: 'med1', date: todayStr, ref: '馬可福音 4:39', title: '在風浪中先求主裡的安息', insight: '主就在同一條船上，祂掌管風浪。' }],
       breakthroughs: [{ id: 'b1', title: '練習溫柔而堅定地設立界線', days: 5, target: 21 }],
       pastoral: [{ id: 'p1', name: '林恩惠姊妹', group: '喜樂小組', status: '🟡 需追蹤', summary: '近期工作轉換壓力大，週五約咖啡陪伴禱告。' }],
       pastoralPhotos: [],
-      prayers: [{ id: 'pr1', title: '為小組弟兄姊妹身心靈平安禱告', status: '🔥 迫切守望', testimony: '' }],
+      prayers: [{ id: 'pr1', date: todayStr, title: '為小組弟兄姊妹身心靈平安禱告', status: '🔥 迫切守望', answeredDate: '', testimony: '' }],
       sermons: [{ id: 's1', title: '在忙碌服事中找回馬利亞的安息', verse: '路加福音 10:38-42', outline: '一、放下忙亂\n二、選擇上好的福分' }],
-      qtShares: [{ id: 'qt1', date: new Date().toISOString().split('T')[0], verse: '詩篇 46:10', text: '你們要休息，要知道我是神！', reflection: '世界不會因為我停下來休息就崩塌，因為神掌權。' }]
+      qtShares: [{ id: 'qt1', date: todayStr, verse: '詩篇 46:10', text: '你們要休息，要知道我是神！', reflection: '世界不會因為我停下來休息就崩塌，因為神掌權。' }]
     };
 
     let state = JSON.parse(localStorage.getItem(LOCAL_KEY)) || defaultState;
@@ -169,7 +179,7 @@
         renderCurrentTab();
       } catch (err) {
         console.error(err);
-        statusEl.textContent = '❌ 錯誤細節：' + (err.message || '請確認資料表 workspace_sync 已建立且關閉 RLS');
+        statusEl.textContent = '❌ 錯誤細節：' + (err.message || '連線失敗');
       }
     }
 
@@ -201,30 +211,202 @@
 
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderCurrentTab();
+    }
+
+    function selectDay(dateStr) {
+      selectedCalDate = dateStr;
+      renderCurrentTab();
+    }
+
+    function renderMoodCalendar() {
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+
+      // 依日期整理心情紀錄
+      const logsByDate = {};
+      state.moodLogs.forEach(m => {
+        if (!logsByDate[m.date]) logsByDate[m.date] = [];
+        logsByDate[m.date].push(m);
+      });
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="rounded-xl bg-oat-100/60 border border-transparent"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+        const dayLogs = logsByDate[dStr] || [];
+        const emoji = dayLogs.length ? dayLogs[0].mood.split(' ')[0] : '';
+        const isSel = dStr === selectedCalDate;
+        const isToday = dStr === todayStr;
+        cellsHtml += `
+          <button onclick="selectDay('${dStr}')" class="cal-cell rounded-xl border-2 ${isSel ? 'selected' : 'border-oat-200 bg-white'} p-1.5 flex flex-col items-center justify-between text-left">
+            <span class="text-xs font-extrabold ${isToday ? 'px-1.5 py-0.5 rounded-full bg-terracotta-500 text-white' : 'text-cocoa-800'}">${d}</span>
+            <span class="text-lg leading-none">${emoji}</span>
+            <span class="text-[10px] font-bold text-sage-600">${dayLogs.length > 1 ? '+' + (dayLogs.length - 1) : (dayLogs.length ? '已記' : '')}</span>
+          </button>`;
+      }
+
+      const selectedLogs = state.moodLogs.map((m, idx) => ({ ...m, idx })).filter(m => m.date === selectedCalDate);
+      const monthLogs = state.moodLogs.map((m, idx) => ({ ...m, idx })).filter(m => m.date.startsWith(monthPrefix));
+
+      return `
+        <div class="clear-card rounded-2xl p-4 sm:p-6 space-y-4 border-t-8 border-t-honey-500">
+          <div class="flex items-center justify-between">
+            <h2 class="serif text-xl font-black">🌤️ ${calYear} 年 ${calMonth + 1} 月 心情與感恩月曆</h2>
+            <div class="flex gap-1.5">
+              <button onclick="changeMonth(-1)" class="px-3 py-1.5 rounded-xl bg-oat-200 text-xs font-extrabold">◀ 上月</button>
+              <button onclick="calYear=${new Date().getFullYear()}; calMonth=${new Date().getMonth()}; selectedCalDate='${todayStr}'; renderCurrentTab();" class="px-3 py-1.5 rounded-xl bg-oat-200 text-xs font-extrabold">今天</button>
+              <button onclick="changeMonth(1)" class="px-3 py-1.5 rounded-xl bg-oat-200 text-xs font-extrabold">下月 ▶</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-extrabold text-cocoa-700">
+            <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">
+            ${cellsHtml}
+          </div>
+          <p class="text-xs font-bold text-cocoa-700">💡 點擊上方月曆任一天，即可在下方新增或查看該日的感恩紀錄。</p>
+        </div>
+
+        <!-- 選定日期的新增與檢視區 -->
+        <div class="clear-card rounded-2xl p-5 space-y-4 border-l-8 border-l-terracotta-500">
+          <div class="flex items-center justify-between">
+            <h3 class="serif text-lg font-black">📅 ${selectedCalDate} 的心情與感恩</h3>
+            <span class="text-xs font-bold text-cocoa-700">當日共 ${selectedLogs.length} 筆</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="mMood" class="px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
+              <option>☀️ 喜樂滿溢</option><option selected>🌿 平靜安穩</option><option>☁️ 疲憊想休息</option><option>🌧️ 低落委屈</option><option>🌈 恩典突破</option>
+            </select>
+            <input id="mGrat" type="text" placeholder="🌻 寫下這天感恩的一件事或禱告..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <button onclick="addMood('${selectedCalDate}')" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-sm font-bold">＋ 記錄到 ${selectedCalDate}</button>
+
+          <div class="space-y-2.5 pt-2">
+            ${selectedLogs.length ? selectedLogs.map(m => `
+              <div class="p-3.5 rounded-xl bg-oat-100 border border-oat-300 flex justify-between items-start gap-3">
+                <div>
+                  <div class="text-xs font-extrabold text-terracotta-600">${esc(m.mood)}</div>
+                  <p class="text-sm font-bold text-cocoa-900 mt-0.5">🌻 ${esc(m.gratitude)}</p>
+                </div>
+                <button onclick="state.moodLogs.splice(${m.idx},1); saveAndSync('已刪除');" class="text-xs text-red-700 font-bold shrink-0">刪除</button>
+              </div>
+            `).join('') : `<p class="text-xs font-bold text-cocoa-700">這一天還沒有紀錄，在上方輸入即可寫下喔！</p>`}
+          </div>
+        </div>
+
+        <!-- 本月所有感恩總覽 -->
+        <div class="clear-card rounded-2xl p-5 space-y-3">
+          <h3 class="serif text-base font-black">📜 ${calMonth + 1} 月感恩紀錄清單（共 ${monthLogs.length} 筆）</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${monthLogs.map(m => `
+              <div onclick="selectDay('${m.date}')" class="cursor-pointer p-3 rounded-xl bg-oat-100 hover:bg-oat-200 transition space-y-1">
+                <div class="flex justify-between text-xs font-extrabold"><span>${esc(m.mood)}</span><span>${esc(m.date)}</span></div>
+                <p class="text-sm font-bold text-cocoa-900">🌻 ${esc(m.gratitude)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderPrayerTab() {
+      const activeCount = state.prayers.filter(p => p.status !== '🎉 已蒙神應允').length;
+      const answeredCount = state.prayers.filter(p => p.status === '🎉 已蒙神應允').length;
+
+      const filtered = state.prayers
+        .map((pr, idx) => ({ ...pr, idx }))
+        .filter(pr => {
+          if (prayerFilter === 'ACTIVE') return pr.status !== '🎉 已蒙神應允';
+          if (prayerFilter === 'ANSWERED') return pr.status === '🎉 已蒙神應允';
+          return true;
+        });
+
+      return `
+        <div class="clear-card rounded-2xl p-5 space-y-3 border-l-8 border-l-terracotta-500">
+          <h2 class="serif text-xl font-black">🙏 為人代禱牆與恩典回顧</h2>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="prTitle" type="text" placeholder="輸入代禱事項（例如：為某某弟兄手術順利、預備心禱告）..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            <button onclick="addPrayer()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold shrink-0">＋ 放上代禱牆</button>
+          </div>
+        </div>
+
+        <!-- 篩選分頁：迫切守望 vs 已蒙神應允回顧 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="prayerFilter='ALL'; renderCurrentTab();" class="px-4 py-2 rounded-xl text-xs font-extrabold border-2 ${prayerFilter==='ALL' ? 'bg-cocoa-900 text-white border-cocoa-900' : 'bg-white border-oat-300'}">
+            📋 全部代禱 (${state.prayers.length})
+          </button>
+          <button onclick="prayerFilter='ACTIVE'; renderCurrentTab();" class="px-4 py-2 rounded-xl text-xs font-extrabold border-2 ${prayerFilter==='ACTIVE' ? 'bg-terracotta-500 text-white border-terracotta-500' : 'bg-white border-oat-300'}">
+            🔥 迫切守望中 (${activeCount})
+          </button>
+          <button onclick="prayerFilter='ANSWERED'; renderCurrentTab();" class="px-4 py-2 rounded-xl text-xs font-extrabold border-2 ${prayerFilter==='ANSWERED' ? 'bg-honey-500 text-white border-honey-500' : 'bg-white border-oat-300'}">
+            🎉 已蒙神應允回顧 (${answeredCount})
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          ${filtered.length ? filtered.map(pr => {
+            const isAns = pr.status === '🎉 已蒙神應允';
+            return `
+              <div class="clear-card rounded-2xl p-4 sm:p-5 space-y-2.5 border-l-8 ${isAns ? 'border-l-honey-500 bg-amber-50/30' : 'border-l-terracotta-500'}">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${isAns ? 'bg-honey-400 text-cocoa-900' : 'bg-oat-200 text-cocoa-900'}">${esc(pr.status)}</span>
+                    <span class="text-xs font-bold text-cocoa-700">立約日：${esc(pr.date || '近期')}</span>
+                    ${isAns && pr.answeredDate ? `<span class="text-xs font-extrabold text-sage-600">· 應允日：${esc(pr.answeredDate)}</span>` : ''}
+                  </div>
+                  <button onclick="state.prayers.splice(${pr.idx},1); saveAndSync('已刪除');" class="text-xs text-red-700 font-bold">刪除</button>
+                </div>
+
+                <p class="font-bold text-base text-cocoa-900">${esc(pr.title)}</p>
+
+                ${isAns ? `
+                  <div class="p-3 rounded-xl bg-white border border-honey-400 space-y-1.5">
+                    <div class="text-xs font-extrabold text-amber-800">✨ 感恩見證紀錄（神如何垂聽成就）：</div>
+                    ${pr.testimony ? `<p class="text-sm text-cocoa-900 whitespace-pre-line">${esc(pr.testimony)}</p>` : `<p class="text-xs text-cocoa-700">尚未填寫見證內容</p>`}
+                    <button onclick="editTestimony(${pr.idx})" class="text-xs font-extrabold text-terracotta-600 underline">✏️ 編輯感恩見證</button>
+                  </div>
+                ` : `
+                  <div class="pt-1">
+                    <button onclick="markPrayerAnswered(${pr.idx})" class="px-3.5 py-2 rounded-xl bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs font-extrabold shadow-sm">
+                      🎉 標記為已蒙神應允（寫見證）
+                    </button>
+                  </div>
+                `}
+              </div>`;
+          }).join('') : `<div class="clear-card rounded-2xl p-6 text-center text-sm font-bold text-cocoa-700">目前這個分類沒有代禱事項。</div>`}
+        </div>`;
+    }
+
+    function markPrayerAnswered(idx) {
+      const note = prompt('🎉 榮耀歸給神！請寫下神如何垂聽或應允這個禱告的感恩見證（可留白稍後補寫）：', state.prayers[idx].testimony || '');
+      if (note === null) return;
+      state.prayers[idx].status = '🎉 已蒙神應允';
+      state.prayers[idx].answeredDate = new Date().toISOString().split('T')[0];
+      state.prayers[idx].testimony = note.trim();
+      saveAndSync('🎉 已記錄至「已蒙神應允回顧」！');
+    }
+
+    function editTestimony(idx) {
+      const note = prompt('編輯感恩見證內容：', state.prayers[idx].testimony || '');
+      if (note === null) return;
+      state.prayers[idx].testimony = note.trim();
+      saveAndSync('✨ 已更新感恩見證！');
+    }
+
     function renderCurrentTab() {
       const box = document.getElementById('mainContainer');
       if (currentTab === 'mood') {
-        box.innerHTML = `
-          <div class="clear-card rounded-2xl p-5 space-y-4 border-l-8 border-l-honey-500">
-            <h2 class="serif text-xl font-black">🌤️ 心情與感恩紀錄</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="mDate" type="date" value="${new Date().toISOString().split('T')[0]}" class="px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
-              <select id="mMood" class="px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
-                <option>☀️ 喜樂滿溢</option><option selected>🌿 平靜安穩</option><option>☁️ 疲憊想休息</option><option>🌧️ 低落委屈</option><option>🌈 恩典突破</option>
-              </select>
-              <button onclick="addMood()" class="py-2.5 rounded-xl bg-terracotta-500 text-white text-sm font-bold">＋ 儲存並同步</button>
-            </div>
-            <input id="mGrat" type="text" placeholder="🌻 寫下今天最感恩的一件事..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${state.moodLogs.map((m, i) => `
-              <div class="clear-card rounded-2xl p-4 space-y-1.5">
-                <div class="flex justify-between text-xs font-extrabold"><span>${esc(m.mood)}</span><span>${esc(m.date)}</span></div>
-                <p class="text-sm font-bold text-cocoa-900">🌻 ${esc(m.gratitude)}</p>
-                <button onclick="state.moodLogs.splice(${i},1); saveAndSync('已刪除');" class="text-xs text-red-700 font-bold">刪除</button>
-              </div>
-            `).join('')}
-          </div>`;
+        box.innerHTML = renderMoodCalendar();
+      } else if (currentTab === 'prayer') {
+        box.innerHTML = renderPrayerTab();
       } else if (currentTab === 'memorize') {
         box.innerHTML = `
           <div class="clear-card rounded-2xl p-5 space-y-3 border-l-8 border-l-terracotta-500">
@@ -313,7 +495,7 @@
                   <p class="text-sm text-cocoa-800 mt-1">${esc(p.summary)}</p>
                 </div>
                 <div class="flex gap-2 shrink-0">
-                  <button onclick="state.prayers.unshift({id:'pr_'+Date.now(), title:'為 ${esc(p.name)} 代禱：${esc(p.summary)}', status:'🔥 迫切守望', testimony:''}); saveAndSync('🙏 已轉入代禱牆');" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">🙏 轉代禱</button>
+                  <button onclick="state.prayers.unshift({id:'pr_'+Date.now(), date:'${todayStr}', title:'為 ${esc(p.name)} 代禱：${esc(p.summary)}', status:'🔥 迫切守望', answeredDate:'', testimony:''}); saveAndSync('🙏 已轉入代禱牆');" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">🙏 轉代禱</button>
                   <button onclick="state.pastoral.splice(${i},1); saveAndSync('已刪除');" class="text-xs text-red-700 font-bold">刪除</button>
                 </div>
               </div>
@@ -327,24 +509,6 @@
                   <span>${esc(ph.date)} 牧養美好時刻</span>
                   <button onclick="state.pastoralPhotos.splice(${i},1); saveAndSync('已刪除照片');" class="text-red-700">刪除</button>
                 </div>
-              </div>
-            `).join('')}
-          </div>`;
-      } else if (currentTab === 'prayer') {
-        box.innerHTML = `
-          <div class="clear-card rounded-2xl p-5 space-y-3">
-            <h2 class="serif text-xl font-black">🙏 為人代禱牆</h2>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="prTitle" type="text" placeholder="輸入代禱事項..." class="flex-1 px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
-              <button onclick="addPrayer()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">＋ 放上代禱牆</button>
-            </div>
-          </div>
-          <div class="space-y-3">
-            ${state.prayers.map((pr, i) => `
-              <div class="clear-card rounded-2xl p-4 space-y-2 border-l-8 ${pr.status.includes('應允')?'border-l-honey-500':'border-l-terracotta-500'}">
-                <div class="flex justify-between items-center"><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-oat-200">${esc(pr.status)}</span><button onclick="state.prayers.splice(${i},1); saveAndSync('已刪除');" class="text-xs text-red-700 font-bold">刪除</button></div>
-                <p class="font-bold text-base">${esc(pr.title)}</p>
-                ${pr.status !== '🎉 已蒙神應允' ? `<button onclick="state.prayers[${i}].status='🎉 已蒙神應允'; saveAndSync('🎉 榮耀歸給神！');" class="px-3 py-1.5 rounded-xl bg-honey-400 text-cocoa-900 text-xs font-extrabold">🎉 標記為已蒙神應允</button>` : ''}
               </div>
             `).join('')}
           </div>`;
@@ -390,10 +554,10 @@
       }
     }
 
-    function addMood() {
+    function addMood(targetDate) {
       const gratitude = document.getElementById('mGrat').value.trim();
       if (!gratitude) return showToast('請輸入感恩事項');
-      state.moodLogs.unshift({ id: 'm_' + Date.now(), date: document.getElementById('mDate').value, mood: document.getElementById('mMood').value, gratitude });
+      state.moodLogs.unshift({ id: 'm_' + Date.now(), date: targetDate || todayStr, mood: document.getElementById('mMood').value, gratitude });
       saveAndSync();
     }
     function addVerse() {
@@ -407,7 +571,7 @@
       const title = document.getElementById('medTitle').value.trim();
       const insight = document.getElementById('medBody').value.trim();
       if (!title) return showToast('請輸入感動標題');
-      state.meditations.unshift({ id: 'med_' + Date.now(), date: new Date().toISOString().split('T')[0], ref: document.getElementById('medRef').value, title, insight });
+      state.meditations.unshift({ id: 'med_' + Date.now(), date: todayStr, ref: document.getElementById('medRef').value, title, insight });
       saveAndSync();
     }
     function addBt() {
@@ -433,7 +597,7 @@
           const scale = img.width > 700 ? 700 / img.width : 1;
           canvas.width = img.width * scale; canvas.height = img.height * scale;
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          state.pastoralPhotos.unshift({ id: 'ph_' + Date.now(), date: new Date().toISOString().split('T')[0], image: canvas.toDataURL('image/jpeg', 0.7) });
+          state.pastoralPhotos.unshift({ id: 'ph_' + Date.now(), date: todayStr, image: canvas.toDataURL('image/jpeg', 0.7) });
           saveAndSync('📸 照片已壓縮並同步至雲端！');
         };
         img.src = ev.target.result;
@@ -443,7 +607,7 @@
     function addPrayer() {
       const title = document.getElementById('prTitle').value.trim();
       if (!title) return;
-      state.prayers.unshift({ id: 'pr_' + Date.now(), title, status: '🔥 迫切守望', testimony: '' });
+      state.prayers.unshift({ id: 'pr_' + Date.now(), date: todayStr, title, status: '🔥 迫切守望', answeredDate: '', testimony: '' });
       saveAndSync();
     }
     function addSermon() {
@@ -456,7 +620,7 @@
       const verse = document.getElementById('qVerse').value.trim();
       const reflection = document.getElementById('qRefl').value.trim();
       if (!verse || !reflection) return showToast('請填寫經文與亮光');
-      state.qtShares.unshift({ id: 'qt_' + Date.now(), date: new Date().toISOString().split('T')[0], verse, reflection });
+      state.qtShares.unshift({ id: 'qt_' + Date.now(), date: todayStr, verse, reflection });
       saveAndSync();
     }
 

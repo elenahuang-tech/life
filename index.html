@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <script>
     const SUPABASE_URL = 'https://wigckdsbzcedxsqumdqj.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_xlnlerTT5bDSWM_4Powmcg_Z2hgEfUK';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpZ2NrZHNiemNlZHhzcXVtZHFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDAxOTEsImV4cCI6MjExMjM3NjE5MX0.FH4oxp0mdTmMRpIjc2ADsMS1OaUHdtWdJcvkxpK4vlA';
 
     tailwind.config = {
       theme: {
@@ -169,7 +169,7 @@
         renderCurrentTab();
       } catch (err) {
         console.error(err);
-        statusEl.textContent = '❌ 連線失敗：請確認 Supabase 資料表 workspace_sync 已建立且關閉 RLS。';
+        statusEl.textContent = '❌ 錯誤細節：' + (err.message || '請確認資料表 workspace_sync 已建立且關閉 RLS');
       }
     }
 

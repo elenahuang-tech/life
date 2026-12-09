@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>🕯️ 屬靈生命與牧養工作台（手機/電腦高辨識版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: {
+              50: '#FFFFFF',
+              100: '#F7F1E8',
+              200: '#ECE2D3',
+              300: '#CFC0AC',
+              400: '#AD9980',
+            },
+            terracotta: {
+              500: '#C85A32',
+              600: '#A6421E',
+            },
+            honey: {
+              400: '#E5A93B',
+              500: '#C98718',
+            },
+            sage: {
+              500: '#35684D',
+              600: '#264E39',
+            },
+            plum: {
+              600: '#5C4B7D',
+            },
+            navy: {
+              600: '#27466B',
+            },
+            cocoa: {
+              700: '#473A30',
+              800: '#2B211A',
+              900: '#17110D',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4EDE2;
+      color: #17110D;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.large-text {
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    body.large-text .text-xs { font-size: 0.92rem !important; }
+    body.large-text .text-sm { font-size: 1.05rem !important; }
+    body.large-text .text-base { font-size: 1.2rem !important; }
+    body.large-text .text-lg { font-size: 1.35rem !important; }
+
+    .serif { font-family: 'Noto Serif TC', serif; }
+    .clear-card {
+      background: #FFFFFF;
+      border: 2px solid #CFC0AC;
+      box-shadow: 0 3px 12px rgba(23, 17, 13, 0.06);
+    }
+    .clear-card:hover {
+      border-color: #AD9980;
+    }
+    .nav-btn {
+      border: 1.5px solid transparent;
+      min-height: 44px;
+    }
+    .nav-btn.active {
+      background-color: #C85A32;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(200, 90, 50, 0.28);
+    }
+    .nav-btn:not(.active) {
+      color: #2B211A;
+      font-weight: 600;
+    }
+    .nav-btn:not(.active):hover {
+      background-color: #ECE2D3;
+      border-color: #CFC0AC;
+    }
+    .mobile-bottom-btn.active {
+      color: #C85A32;
+      background-color: #F7F1E8;
+      font-weight: 800;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F4EDE2; }
+    ::-webkit-scrollbar-thumb { background: #AD9980; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
+
+  <!-- Desktop & Mobile Top Header / Sidebar -->
+  <aside class="w-full md:w-72 bg-oat-100 border-b-2 md:border-b-0 md:border-r-2 border-oat-300 flex flex-col justify-between shrink-0 sticky top-0 z-30">
+    <div>
+      <div class="px-4 py-3.5 md:p-5 border-b-2 border-oat-300 flex items-center justify-between bg-white">
+        <div>
+          <h1 class="serif text-lg md:text-xl font-black text-cocoa-900 tracking-wide flex items-center gap-2">
+            <span>🕯️</span> 屬靈暖光工作台
+          </h1>
+          <p class="text-xs font-semibold text-cocoa-700 mt-0.5 hidden sm:block">高辨識清晰版 · 牧養與靈修日誌</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleLargeText()" class="px-2.5 py-2 rounded-xl bg-oat-200 border border-oat-300 text-cocoa-900 text-xs font-bold active:scale-95 transition" title="切換大字護眼模式">
+            🔠 <span class="hidden sm:inline">大字模式</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="md:hidden px-3 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold">
+            全部選單 ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Navigation Menu -->
+      <nav id="navMenu" class="hidden md:flex flex-col p-3 space-y-1.5 bg-oat-100 max-h-[75vh] overflow-y-auto">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn active flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🏡</span> 暖心區塊總覽
+        </button>
+        <button onclick="switchTab('mood')" data-tab="mood" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🌤️</span> 心情與感恩月曆
+        </button>
+        <button onclick="switchTab('review')" data-tab="review" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🕰️</span> 恩典回顧時光
+        </button>
+        <div class="pt-2 pb-1 px-3 text-xs font-extrabold text-cocoa-700 tracking-wider">六大操練與牧養庫</div>
+        <button onclick="switchTab('memorize')" data-tab="memorize" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">📖</span> 背經記錄庫
+        </button>
+        <button onclick="switchTab('meditation')" data-tab="meditation" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">✨</span> 經文默想分享
+        </button>
+        <button onclick="switchTab('breakthrough')" data-tab="breakthrough" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🌱</span> 生命突破操練
+        </button>
+        <button onclick="switchTab('pastoral')" data-tab="pastoral" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🤝</span> 牧養關懷與相簿
+        </button>
+        <button onclick="switchTab('prayer')" data-tab="prayer" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🙏</span> 為人代禱牆
+        </button>
+        <button onclick="switchTab('sermon')" data-tab="sermon" class="nav-btn flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm transition text-left">
+          <span class="text-lg">🎙️</span> 講道筆記與 QT 分享
+        </button>
+        <div class="md:hidden pt-2 border-t border-oat-300">
+          <button onclick="openDataModal()" class="w-full py-2.5 px-4 rounded-xl bg-white border border-oat-300 text-cocoa-900 text-xs font-bold">
+            💾 資料備份與還原
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="hidden md:block p-4 border-t-2 border-oat-300 space-y-2 bg-oat-100">
+      <button onclick="openDataModal()" class="w-full py-2.5 px-3 rounded-xl bg-white border-2 border-oat-300 hover:bg-oat-200 text-cocoa-900 text-xs font-bold flex items-center justify-center gap-2 transition">
+        <span>💾</span> 資料備份 / 管理
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Fixed Bottom Quick Bar (Thumb-friendly) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t-2 border-oat-300 grid grid-cols-5 z-40 shadow-lg">
+    <button onclick="switchTab('dashboard')" data-btab="dashboard" class="mobile-bottom-btn active py-2 flex flex-col items-center justify-center text-[11px] font-bold text-cocoa-800">
+      <span class="text-lg leading-tight">🏡</span><span>總覽</span>
+    </button>
+    <button onclick="switchTab('mood')" data-btab="mood" class="mobile-bottom-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold text-cocoa-800">
+      <span class="text-lg leading-tight">🌤️</span><span>心情</span>
+    </button>
+    <button onclick="switchTab('pastoral')" data-btab="pastoral" class="mobile-bottom-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold text-cocoa-800">
+      <span class="text-lg leading-tight">🤝</span><span>牧養</span>
+    </button>
+    <button onclick="switchTab('prayer')" data-btab="prayer" class="mobile-bottom-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold text-cocoa-800">
+      <span class="text-lg leading-tight">🙏</span><span>代禱</span>
+    </button>
+    <button onclick="switchTab('sermon')" data-btab="sermon" class="mobile-bottom-btn py-2 flex flex-col items-center justify-center text-[11px] font-bold text-cocoa-800">
+      <span class="text-lg leading-tight">🎙️</span><span>講道QT</span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-3.5 sm:p-5 md:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- ==================== 1. DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-content space-y-5">
+      <div class="clear-card rounded-2xl p-4 sm:p-6 bg-white border-l-8 border-l-terracotta-500 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-terracotta-500/15 text-terracotta-600 mb-2">
+            今日恩典夠你用
+          </span>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">平安，願主成為你今日的安息</h2>
+          <p class="text-sm font-medium text-cocoa-700 mt-1">「你們得救在乎歸回安息；你們得力在乎平靜安穩。」— 以賽亞書 30:15</p>
+        </div>
+
+        <div class="w-full md:w-auto bg-oat-100 border-2 border-oat-300 rounded-xl p-3.5 flex items-center justify-between md:justify-start gap-4 shrink-0">
+          <div>
+            <div class="text-xs font-bold text-cocoa-700">🕯️ 靜默親近神</div>
+            <div id="timerDisplay" class="serif text-2xl font-black text-terracotta-600">03:00</div>
+          </div>
+          <div class="flex gap-2">
+            <button id="timerBtn" onclick="toggleTimer()" class="px-3.5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition">開始靜默</button>
+            <button onclick="resetTimer()" class="px-3 py-2.5 rounded-xl bg-white border border-oat-300 text-cocoa-900 text-xs font-bold transition">重設</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Bar -->
+      <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
+        <div class="text-xs sm:text-sm font-bold text-cocoa-800">快速記錄與區塊調整：</div>
+        <div class="grid grid-cols-3 sm:flex gap-2">
+          <button onclick="openMoodModal()" class="px-3 py-2.5 rounded-xl bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-1">
+            <span>🌤️</span> 記心情感恩
+          </button>
+          <button onclick="openAddCustomBlockModal()" class="px-3 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1">
+            <span>＋</span> 自訂區塊
+          </button>
+          <button onclick="openBlockManagerModal()" class="px-3 py-2.5 rounded-xl bg-white border-2 border-oat-300 hover:bg-oat-200 text-cocoa-900 text-xs font-bold transition flex items-center justify-center gap-1">
+            <span>🧩</span> 區塊管理
+          </button>
+        </div>
+      </div>
+
+      <div id="dashboardBlocksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ==================== 2. MOOD & GRATITUDE CALENDAR ==================== -->
+    <section id="tab-mood" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🌤️ 心情與感恩月曆</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">每天誠實面對情緒溫度，並用一件感恩的小事接住自己</p>
+        </div>
+        <button onclick="openMoodModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-sm transition self-start">
+          ＋ 寫下今日心情與感恩
+        </button>
+      </div>
+
+      <div class="clear-card rounded-2xl p-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="changeMoodMonth(-1)" class="w-10 h-10 rounded-xl bg-oat-200 border border-oat-300 flex items-center justify-center text-cocoa-900 text-lg font-black">‹</button>
+          <h3 id="moodMonthTitle" class="serif text-lg sm:text-xl font-black text-cocoa-900 min-w-[130px] text-center">2026年 12月</h3>
+          <button onclick="changeMoodMonth(1)" class="w-10 h-10 rounded-xl bg-oat-200 border border-oat-300 flex items-center justify-center text-cocoa-900 text-lg font-black">›</button>
+          <button onclick="goTodayMoodMonth()" class="px-3 py-2 rounded-xl bg-oat-100 border border-oat-300 text-xs font-bold text-cocoa-900">本月</button>
+        </div>
+        <div id="moodMonthStats" class="flex flex-wrap items-center justify-center gap-1.5 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div class="lg:col-span-2 clear-card rounded-2xl p-3.5 sm:p-5">
+          <div class="grid grid-cols-7 text-center text-xs sm:text-sm font-extrabold text-cocoa-800 pb-2.5 border-b-2 border-oat-200">
+            <div class="text-terracotta-600">日</div>
+            <div>一</div>
+            <div>二</div>
+            <div>三</div>
+            <div>四</div>
+            <div>五</div>
+            <div class="text-sage-600">六</div>
+          </div>
+          <div id="moodCalendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5 pt-2.5"></div>
+          <div class="mt-4 pt-3 border-t border-oat-200 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-cocoa-700">
+            <span>👆 點擊任一天查看或補記</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span>☀️喜樂</span>
+              <span>🌿平靜</span>
+              <span>☁️疲憊</span>
+              <span>🌧️低落</span>
+              <span>🌈突破</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="moodSelectedDayCard" class="clear-card rounded-2xl p-5 space-y-4 border-t-4 border-t-honey-500"></div>
+      </div>
+
+      <div class="clear-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="serif text-lg font-black text-cocoa-900">🌻 本月感恩與心情足跡</h3>
+          <span id="monthEntryCount" class="text-xs font-bold px-3 py-1 rounded-full bg-oat-200 text-cocoa-900">0 筆紀錄</span>
+        </div>
+        <div id="moodMonthlyList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GRACE REVIEW ==================== -->
+    <section id="tab-review" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🕰️ 恩典回顧時光</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">數算神走過的腳蹤，重溫經文亮光、QT 領受、心情感恩與見證</p>
+        </div>
+        <button onclick="pickRandomGrace()" class="px-4 py-2.5 rounded-xl bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs sm:text-sm font-extrabold shadow-sm transition self-start">
+          ✨ 隨機抽取一則恩典回顧
+        </button>
+      </div>
+
+      <div id="randomGraceBox" class="clear-card rounded-2xl p-5 sm:p-6 border-l-8 border-l-honey-500 bg-white"></div>
+
+      <div class="clear-card rounded-2xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input id="reviewSearch" oninput="renderReviewTimeline()" type="text" placeholder="搜尋關鍵字、經文、感恩或人名..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-medium focus:outline-none focus:border-terracotta-500">
+        <select id="reviewCategoryFilter" onchange="renderReviewTimeline()" class="px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold focus:outline-none">
+          <option value="all">所有分類足跡</option>
+          <option value="mood">🌤️ 心情與感恩</option>
+          <option value="qt">☕ QT 靈修分享</option>
+          <option value="meditation">✨ 經文默想</option>
+          <option value="memorize">📖 背經記錄</option>
+          <option value="prayer">🙏 代禱與見證</option>
+          <option value="breakthrough">🌱 生命突破</option>
+          <option value="pastoral">🤝 牧養關懷與相簿</option>
+          <option value="sermon">🎙️ 講道筆記</option>
+        </select>
+      </div>
+
+      <div id="reviewTimelineContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 4. MEMORIZE ==================== -->
+    <section id="tab-memorize" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">📖 背經記錄庫</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">支持上傳經文截圖與遮蔽背誦練習</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="toggleHideVerseBtn" onclick="toggleHideVerses()" class="px-3.5 py-2.5 rounded-xl bg-white border-2 border-oat-300 text-cocoa-900 text-xs font-bold transition">
+            🙈 遮蔽背誦模式
+          </button>
+          <button onclick="openMemorizeModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm transition">
+            ＋ 新增背誦經文
+          </button>
+        </div>
+      </div>
+      <div id="memorizeList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 5. MEDITATION ==================== -->
+    <section id="tab-meditation" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">✨ 經文默想與講道靈感庫</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">準備講道時一秒搜出當年的感動，並可生成分享卡</p>
+        </div>
+        <button onclick="openMeditationModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm transition self-start">
+          ＋ 寫下今日默想
+        </button>
+      </div>
+
+      <div class="clear-card rounded-2xl p-4 space-y-3">
+        <input id="meditationSearch" oninput="renderMeditations()" type="text" placeholder="搜尋經文出處、感動標題或內容..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-medium focus:outline-none focus:border-terracotta-500">
+        <div id="meditationTagBar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="meditationList" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 6. BREAKTHROUGH ==================== -->
+    <section id="tab-breakthrough" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🌱 生命突破操練</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">在恩典中操練設立界線、放下焦慮與跨越舒適圈</p>
+        </div>
+        <button onclick="openBreakthroughModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm transition self-start">
+          ＋ 建立新操練計畫
+        </button>
+      </div>
+      <div id="breakthroughList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== 7. PASTORAL CARE & PHOTO ALBUM ==================== -->
+    <section id="tab-pastoral" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🤝 牧養關懷與溫馨相簿</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">清晰列表追蹤羊群近況，並珍藏聚會與探訪照片</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openPhotoModal()" class="px-3.5 py-2.5 rounded-xl bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs font-extrabold shadow-xs transition">
+            📸 上傳牧養照片
+          </button>
+          <button onclick="openPastoralModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-xs transition">
+            ＋ 記錄關懷近況
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-oat-300 pb-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchPastoralView('table')" id="pViewTableBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition">
+            📋 牧養整理列表
+          </button>
+          <button onclick="switchPastoralView('cards')" id="pViewCardsBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition">
+            🗂️ 詳細卡片
+          </button>
+          <button onclick="switchPastoralView('album')" id="pViewAlbumBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition">
+            📸 溫馨相簿 (<span id="albumCountBadge">0</span>)
+          </button>
+        </div>
+
+        <button onclick="copyPastoralSummary()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-oat-300 hover:bg-oat-200 text-cocoa-900 text-xs font-bold transition">
+          📄 一鍵複製牧養週報摘要
+        </button>
+      </div>
+
+      <div id="pastoralFilterBar" class="clear-card rounded-2xl p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input id="pastoralSearch" oninput="renderPastoral()" type="text" placeholder="搜尋姓名、小組或關懷摘要..." class="flex-1 px-3.5 py-2 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-medium focus:outline-none">
+        <select id="pastoralStatusFilter" onchange="renderPastoral()" class="px-3.5 py-2 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold focus:outline-none">
+          <option value="all">所有關懷狀態</option>
+          <option value="urgent">🔴 迫切關懷中</option>
+          <option value="followup">🟡 需近期追蹤</option>
+          <option value="stable">🟢 穩定成長</option>
+        </select>
+      </div>
+
+      <!-- Desktop Table + Mobile Auto-Cards -->
+      <div id="pastoralTableView">
+        <div class="hidden md:block clear-card rounded-2xl overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-oat-200 border-b-2 border-oat-300 text-xs font-extrabold text-cocoa-900">
+                <th class="py-3.5 px-4">狀態</th>
+                <th class="py-3.5 px-4">姓名 / 小組</th>
+                <th class="py-3.5 px-4">最近關懷日</th>
+                <th class="py-3.5 px-4">核心需要與近況摘要</th>
+                <th class="py-3.5 px-4">下次追蹤</th>
+                <th class="py-3.5 px-4 text-right">快捷操作</th>
+              </tr>
+            </thead>
+            <tbody id="pastoralTableBody" class="divide-y-2 divide-oat-200 text-sm"></tbody>
+          </table>
+        </div>
+        <!-- Mobile High-Contrast List Cards -->
+        <div id="pastoralMobileListBody" class="md:hidden space-y-3"></div>
+      </div>
+
+      <div id="pastoralCardsView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div id="pastoralAlbumView" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-semibold text-cocoa-700">點擊照片可放大檢視並一鍵複製分享文案。</p>
+          <button onclick="openPhotoModal()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white text-xs font-bold">＋ 新增照片</button>
+        </div>
+        <div id="pastoralAlbumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PRAYER WALL ==================== -->
+    <section id="tab-prayer" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🙏 為人代禱牆</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">忠心守望每一份託付，並記錄神垂聽禱告的榮耀見證</p>
+        </div>
+        <button onclick="openPrayerModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-sm transition self-start">
+          ＋ 新增代禱事項
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-2 py-1.5 rounded-xl bg-red-100 border border-red-300">
+            <h3 class="font-extrabold text-sm text-red-800">🔥 迫切守望中</h3>
+            <span id="count-urgent" class="text-xs px-2.5 py-0.5 rounded-full bg-white text-red-800 font-extrabold">0</span>
+          </div>
+          <div id="prayer-urgent" class="space-y-3"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-2 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300">
+            <h3 class="font-extrabold text-sm text-emerald-900">🌿 持續代禱</h3>
+            <span id="count-ongoing" class="text-xs px-2.5 py-0.5 rounded-full bg-white text-emerald-900 font-extrabold">0</span>
+          </div>
+          <div id="prayer-ongoing" class="space-y-3"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-2 py-1.5 rounded-xl bg-amber-100 border border-amber-300">
+            <h3 class="font-extrabold text-sm text-amber-900">🎉 已蒙神應允（見證庫）</h3>
+            <span id="count-answered" class="text-xs px-2.5 py-0.5 rounded-full bg-white text-amber-900 font-extrabold">0</span>
+          </div>
+          <div id="prayer-answered" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. SERMON NOTES & QT SHARE ==================== -->
+    <section id="tab-sermon" class="tab-content hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="serif text-xl sm:text-2xl font-black text-cocoa-900">🎙️ 講道筆記與 QT 分享</h2>
+          <p class="text-xs sm:text-sm font-medium text-cocoa-700 mt-1">備課時可一鍵引用過去的感動與見證，也可切換到「QT 分享」快速整理每日靈修短文</p>
+        </div>
+        <div class="flex flex-wrap gap-2 self-start">
+          <button onclick="openQtModal()" class="px-3.5 py-2.5 rounded-xl bg-honey-400 hover:bg-honey-500 text-cocoa-900 text-xs font-extrabold shadow-xs transition">
+            ☕ 寫下今日 QT 分享
+          </button>
+          <button onclick="openSermonModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-xs transition">
+            ＋ 撰寫新講章 / 筆記
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-oat-300 pb-3">
+        <div class="flex gap-2">
+          <button onclick="switchSermonSubTab('sermons')" id="subTabSermonBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition">
+            🎙️ 講章與信息 (<span id="sermonCountBadge">0</span>)
+          </button>
+          <button onclick="switchSermonSubTab('qt')" id="subTabQtBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition">
+            ☕ QT 靈修分享 (<span id="qtCountBadge">0</span>)
+          </button>
+        </div>
+        <input id="sermonQtSearch" oninput="renderSermonSection()" type="text" placeholder="搜尋講題、QT 經文或內容..." class="px-3.5 py-2 rounded-xl bg-white border-2 border-oat-300 text-xs font-medium focus:outline-none focus:border-terracotta-500 min-w-[200px]">
+      </div>
+
+      <div id="sermonSubView" class="space-y-4"></div>
+      <div id="qtSubView" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL CONTAINER ==================== -->
+  <div id="modalBackdrop" class="fixed inset-0 bg-cocoa-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50" onclick="if(event.target===this) closeModal()">
+    <div id="modalBox" class="bg-white border-2 border-oat-300 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 left-4 sm:left-auto bg-cocoa-900 text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 text-center"></div>
+
+  <script>
+    const STORAGE_KEY = 'spiritual_warm_workspace_v4';
+
+    const MOOD_TYPES = {
+      joy:   { emoji: '☀️', label: '喜樂滿溢', bg: 'bg-amber-100 border-amber-400 text-amber-950' },
+      peace: { emoji: '🌿', label: '平靜安穩', bg: 'bg-emerald-100 border-emerald-400 text-emerald-950' },
+      tired: { emoji: '☁️', label: '疲憊想休息', bg: 'bg-stone-200 border-stone-400 text-stone-900' },
+      down:  { emoji: '🌧️', label: '低落委屈', bg: 'bg-sky-100 border-sky-400 text-sky-950' },
+      grace: { emoji: '🌈', label: '恩典突破', bg: 'bg-rose-100 border-rose-400 text-rose-950' }
+    };
+
+    const BLOCK_ACCENT = {
+      mood: 'border-l-8 border-l-honey-500',
+      memorize: 'border-l-8 border-l-terracotta-500',
+      pastoral: 'border-l-8 border-l-sage-500',
+      prayer: 'border-l-8 border-l-plum-600',
+      breakthrough: 'border-l-8 border-l-emerald-600',
+      meditation: 'border-l-8 border-l-navy-600'
+    };
+
+    const defaultData = {
+      dashboardBlocks: [
+        { id: 'mood', title: '🌤️ 今日心情與感恩小記', visible: true, type: 'builtin' },
+        { id: 'memorize', title: '📖 正在背誦的經文', visible: true, type: 'builtin' },
+        { id: 'pastoral', title: '🤝 近期牧養關懷名單', visible: true, type: 'builtin' },
+        { id: 'prayer', title: '🙏 迫切代禱守望', visible: true, type: 'builtin' },
+        { id: 'breakthrough', title: '🌱 生命突破操練進度', visible: true, type: 'builtin' },
+        { id: 'meditation', title: '✨ 最新經文默想感動', visible: true, type: 'builtin' }
+      ],
+      customBlocks: [],
+      moodLogs: [
+        {
+          id: 'm1',
+          date: '2026-12-09',
+          mood: 'peace',
+          gratitude: '感謝神今天早上有一段安靜不被打擾的靈修時間，心裡原本緊繃的責任感慢慢鬆開了。',
+          note: '練習把別人的情緒交託給神，不再自己扛所有人的重擔。',
+          verse: '腓立比書 4:6-7'
+        },
+        {
+          id: 'm2',
+          date: '2026-12-07',
+          mood: 'joy',
+          gratitude: '主日小組聚會時，看到林姊妹終於露出久違的笑容，大家一起為她禱告非常溫暖！',
+          note: '服事雖然會累，但看見生命被神觸摸真的很值得。',
+          verse: '詩篇 126:3'
+        },
+        {
+          id: 'm3',
+          date: '2026-12-04',
+          mood: 'tired',
+          gratitude: '雖然今天處理很多繁瑣的事感到有點疲憊，但感謝神讓我懂得在晚上十點關掉訊息、允許自己好好休息。',
+          note: '提醒自己：休息不是偷懶，是承認自己不是神。',
+          verse: '馬可福音 6:31'
+        },
+        {
+          id: 'm4',
+          date: '2026-12-02',
+          mood: 'grace',
+          gratitude: '鼓起勇氣溫柔地婉拒了一個超出負荷的額外請求，對方竟然完全理解還謝謝我的誠實！',
+          note: '原來設立界線並不會破壞關係，感謝神給我的勇氣。',
+          verse: '加拉太書 1:10'
+        }
+      ],
+      memorize: [
+        {
+          id: 'v1',
+          ref: '腓立比書 4:6-7',
+          text: '應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。',
+          status: '🔄 複習中',
+          count: 6,
+          tags: ['平安', '禱告'],
+          image: ''
+        },
+        {
+          id: 'v2',
+          ref: '以賽亞書 30:15',
+          text: '主耶和華－以色列的聖者曾如此說：你們得救在乎歸回安息；你們得力在乎平靜安穩。',
+          status: '🆕 剛開始背',
+          count: 2,
+          tags: ['安息', '信心'],
+          image: ''
+        }
+      ],
+      meditations: [
+        {
+          id: 'med1',
+          title: '在風浪中先求神的安息，而非先求環境改變',
+          ref: '馬可福音 4:35-41',
+          date: '2026-12-08',
+          tags: ['平安', '信心', '安息'],
+          insight: '門徒在船上驚慌失措時，耶穌卻在船尾枕著枕頭睡覺。很多時候我太想把每件事都做到完美、照顧好每個人的感受，反而失去了裡面的安息。其實主就在同一條船上，祂掌管風浪。',
+          shareText: '【今日經文亮光｜馬可福音 4:35-41】\n生活中的風浪有時來得又急又猛，但別忘了，耶穌就與我們在同一條船上。願主今天也對你心中的風浪說：「住了吧！靜了吧！」願我們在祂裡面得著真實的平靜安穩。🌿'
+        }
+      ],
+      breakthroughs: [
+        {
+          id: 'b1',
+          title: '21天練習「溫柔而堅定地設立界線」',
+          area: '人際界線與自我接納',
+          targetDays: 21,
+          completedDays: 9,
+          reflection: '每次想習慣性說「好啊、沒問題」之前，先停頓三秒鐘問問自己與聖靈：這是我真正有餘力承接的嗎？'
+        }
+      ],
+      pastoral: [
+        {
+          id: 'p1',
+          name: '林恩惠姊妹',
+          group: '喜樂小組',
+          status: 'urgent',
+          lastDate: '2026-12-08',
+          nextDate: '2026-12-12',
+          summary: '近期工作轉換壓力較大、睡眠品質不佳，週日聚會後有簡短深談，本週五約喝咖啡繼續陪伴禱告。'
+        },
+        {
+          id: 'p2',
+          name: '陳建宏弟兄',
+          group: '恩典小組',
+          status: 'followup',
+          lastDate: '2026-12-05',
+          nextDate: '2026-12-14',
+          summary: '父親下週要進行白內障小手術，已轉入代禱牆守望，下週一記得傳訊息關心手術情況。'
+        },
+        {
+          id: 'p3',
+          name: '張雅婷姊妹',
+          group: '喜樂小組',
+          status: 'stable',
+          lastDate: '2026-12-07',
+          nextDate: '2026-12-21',
+          summary: '穩定參加主日與小組，開始主動在群組分享每日讀經心得，靈命明顯成長！'
+        }
+      ],
+      pastoralPhotos: [
+        {
+          id: 'ph1',
+          title: '喜樂小組 12月暖冬愛宴合照',
+          date: '2026-12-07',
+          tag: '小組聚會',
+          caption: '感謝主！冷冷的天氣裡大家圍在一起分享美食與見證，彼此相愛的心讓整個空間都暖起來了 🕯️🍲',
+          image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      prayers: [
+        {
+          id: 'pr1',
+          title: '為陳弟兄父親下週手術順利平安禱告',
+          status: 'urgent',
+          date: '2026-12-06',
+          detail: '求神賜給醫療團隊智慧，手術過程一切順利，術後恢復快速且心中充滿平安。',
+          testimony: ''
+        },
+        {
+          id: 'pr2',
+          title: '為小組新朋友慕道班的渴慕之心守望',
+          status: 'ongoing',
+          date: '2026-12-01',
+          detail: '求聖靈親自開啟他們的心眼，在真理中經歷神的愛。',
+          testimony: ''
+        },
+        {
+          id: 'pr3',
+          title: '林姊妹順利找到兼顧家庭與敬拜的新工作',
+          status: 'answered',
+          date: '2026-11-28',
+          detail: '禱告了兩個月，希望能找到週日不用輪班的工作。',
+          testimony: '感謝讚美主！11月底順利錄取理想公司，主管主動表示週日固定休假，完全超過所求所想！'
+        }
+      ],
+      sermons: [
+        {
+          id: 's1',
+          title: '在忙碌服事中找回馬利亞的安息',
+          type: '小組信息分享',
+          date: '2026-12-06',
+          verse: '路加福音 10:38-42',
+          outline: '一、馬大的忙亂：當「為神做工」取代了「與神同在」\n二、耶穌溫柔的提醒：不可少的只有一件\n三、操練秘訣：每天給自己三分鐘的靜默留白，先領受恩典再出去服事。'
+        }
+      ],
+      qtShares: [
+        {
+          id: 'qt1',
+          date: '2026-12-09',
+          verseRef: '詩篇 46:10',
+          verseText: '你們要休息，要知道我是神！我必在外邦中被尊崇，在遍地上也被尊崇。',
+          reflection: '今天早晨在神面前安靜時，聖靈提醒我：世界不會因為我停下來休息三十分鐘就崩塌，因為掌管一切的是神，不是我。放下「必須把每件事都扛在肩上」的執念，就是對神最深的敬拜。',
+          prayer: '主啊，教導我學會安息在祢的掌權裡，不靠自己的血氣奔跑，而是單單仰望祢的帶領。阿們！'
+        },
+        {
+          id: 'qt2',
+          date: '2026-12-08',
+          verseRef: '箴言 4:23',
+          verseText: '你要保守你心，勝過保守一切，因為一生的果效是由心發出。',
+          reflection: '我們常常花很多力氣照顧外在的秩序與別人的眼光，卻忘了先看顧自己裡面的心田是否乾涸。每天把心帶到主面前澆灌，才會有真實的愛流露給身邊的人。',
+          prayer: '親愛的天父，求祢每天早晨更新我的心意，讓我的心成為被祢喜悅的居所。'
+        }
+      ]
+    };
+
+    let savedRaw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('spiritual_warm_workspace_v3');
+    let appData = savedRaw ? JSON.parse(savedRaw) : defaultData;
+    if (!appData.moodLogs) appData.moodLogs = defaultData.moodLogs;
+    if (!appData.qtShares) appData.qtShares = defaultData.qtShares;
+    if (!appData.dashboardBlocks.find(b => b.id === 'mood')) {
+      appData.dashboardBlocks.unshift({ id: 'mood', title: '🌤️ 今日心情與感恩小記', visible: true, type: 'builtin' });
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+
+    // Large Text Toggle
+    function toggleLargeText() {
+      document.body.classList.toggle('large-text');
+      const isLarge = document.body.classList.contains('large-text');
+      localStorage.setItem('spiritual_large_text', isLarge ? '1' : '0');
+      showToast(isLarge ? '🔠 已開啟大字護眼模式' : '🔠 已切換為標準清晰字級');
+    }
+    if (localStorage.getItem('spiritual_large_text') === '1') {
+      document.body.classList.add('large-text');
+    }
+
+    // ==================== NAVIGATION ====================
+    function toggleMobileMenu() {
+      document.getElementById('navMenu').classList.toggle('hidden');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.mobile-bottom-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.btab === tabId);
+      });
+
+      if (window.innerWidth < 768) {
+        document.getElementById('navMenu').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'mood') renderMoodCalendar();
+      if (tabId === 'review') { pickRandomGrace(); renderReviewTimeline(); }
+      if (tabId === 'memorize') renderMemorize();
+      if (tabId === 'meditation') renderMeditations();
+      if (tabId === 'breakthrough') renderBreakthroughs();
+      if (tabId === 'pastoral') renderPastoral();
+      if (tabId === 'prayer') renderPrayers();
+      if (tabId === 'sermon') renderSermonSection();
+    }
+
+    // ==================== QUIET TIMER ====================
+    let timerSeconds = 180;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '繼續靜默';
+      } else {
+        btn.textContent = '暫停';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '完成安息';
+            showToast('🕊️ 三分鐘靜默完成，願神的平安與你同在');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 180;
+      updateTimerUI();
+      document.getElementById('timerBtn').textContent = '開始靜默';
+    }
+
+    // ==================== 1. DASHBOARD BLOCKS ====================
+    function renderDashboard() {
+      const container = document.getElementById('dashboardBlocksContainer');
+      container.innerHTML = '';
+
+      const visibleBlocks = appData.dashboardBlocks.filter(b => b.visible);
+      if (visibleBlocks.length === 0) {
+        container.innerHTML = `<div class="col-span-2 clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">目前沒有顯示任何區塊，請點擊上方「🧩 區塊管理」開啟需要的區塊。</div>`;
+        return;
+      }
+
+      visibleBlocks.forEach((block) => {
+        const card = document.createElement('div');
+        const accent = BLOCK_ACCENT[block.id] || 'border-l-8 border-l-oat-400';
+        card.className = `clear-card ${accent} rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition`;
+
+        let bodyHtml = '';
+        let addAction = '';
+
+        if (block.id === 'mood') {
+          addAction = `openMoodModal()`;
+          const recentMoods = [...appData.moodLogs].sort((a,b) => b.date.localeCompare(a.date)).slice(0, 2);
+          const todayStr = new Date().toISOString().split('T')[0];
+          const todayEntry = appData.moodLogs.find(m => m.date === todayStr);
+
+          bodyHtml = `
+            <div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-cocoa-900">
+                ${todayEntry
+                  ? `${MOOD_TYPES[todayEntry.mood]?.emoji} 今日已記：${escapeHtml(todayEntry.gratitude).slice(0, 26)}...`
+                  : `今天心情溫度如何？記下一件感恩吧`}
+              </div>
+              <button onclick="switchTab('mood')" class="shrink-0 px-3 py-1.5 rounded-lg bg-honey-400 text-cocoa-900 text-xs font-extrabold">月曆 ›</button>
+            </div>
+            <div class="space-y-2.5">
+              ${recentMoods.map(m => {
+                const mt = MOOD_TYPES[m.mood] || MOOD_TYPES.peace;
+                return `
+                  <div class="p-3 rounded-xl bg-oat-100 border border-oat-300 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-extrabold text-cocoa-900">${mt.emoji} ${mt.label}</span>
+                      <span class="text-xs font-semibold text-cocoa-700">${m.date}</span>
+                    </div>
+                    <p class="text-cocoa-800 line-clamp-2">🌻 感恩：${escapeHtml(m.gratitude)}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (block.id === 'memorize') {
+          addAction = `openMemorizeModal()`;
+          const list = appData.memorize.slice(0, 2);
+          bodyHtml = list.length ? `<div class="space-y-2.5">${list.map(v => `
+            <div class="p-3 rounded-xl bg-oat-100 border border-oat-300">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-extrabold text-xs sm:text-sm text-terracotta-600">${escapeHtml(v.ref)}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-oat-300 text-cocoa-900">已背 ${v.count} 次</span>
+              </div>
+              <p class="text-xs sm:text-sm text-cocoa-900 line-clamp-2 leading-relaxed">${escapeHtml(v.text)}</p>
+            </div>
+          `).join('')}</div>` : `<p class="text-xs text-cocoa-700">尚未新增背誦經文</p>`;
+        } else if (block.id === 'pastoral') {
+          addAction = `openPastoralModal()`;
+          const list = appData.pastoral.slice(0, 3);
+          const statusMap = {
+            urgent: `<span class="px-2 py-0.5 rounded-md bg-red-100 text-red-800 font-extrabold">🔴 迫切</span>`,
+            followup: `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold">🟡 追蹤</span>`,
+            stable: `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-extrabold">🟢 穩定</span>`
+          };
+          bodyHtml = list.length ? `<div class="space-y-2.5">${list.map(p => `
+            <div class="p-3 rounded-xl bg-oat-100 border border-oat-300 flex items-start justify-between gap-2 text-xs sm:text-sm">
+              <div>
+                <span class="font-extrabold text-cocoa-900">${escapeHtml(p.name)}</span>
+                <span class="text-xs font-semibold text-cocoa-700 ml-1">(${escapeHtml(p.group)})</span>
+                <p class="text-cocoa-800 mt-1 line-clamp-1">${escapeHtml(p.summary)}</p>
+              </div>
+              <span class="shrink-0 text-xs">${statusMap[p.status]}</span>
+            </div>
+          `).join('')}</div>` : `<p class="text-xs text-cocoa-700">尚無牧養紀錄</p>`;
+        } else if (block.id === 'prayer') {
+          addAction = `openPrayerModal()`;
+          const list = appData.prayers.filter(p => p.status !== 'answered').slice(0, 3);
+          bodyHtml = list.length ? `<div class="space-y-2.5">${list.map(pr => `
+            <div class="p-3 rounded-xl bg-oat-100 border border-oat-300 text-xs sm:text-sm">
+              <div class="font-extrabold text-cocoa-900">${pr.status === 'urgent' ? '🔥' : '🌿'} ${escapeHtml(pr.title)}</div>
+              <p class="text-cocoa-800 mt-0.5 line-clamp-1">${escapeHtml(pr.detail)}</p>
+            </div>
+          `).join('')}</div>` : `<p class="text-xs text-cocoa-700">目前沒有代禱事項</p>`;
+        } else if (block.id === 'breakthrough') {
+          addAction = `openBreakthroughModal()`;
+          bodyHtml = appData.breakthroughs.slice(0, 2).map(b => {
+            const pct = Math.min(100, Math.round((b.completedDays / b.targetDays) * 100));
+            return `
+              <div class="p-3.5 rounded-xl bg-oat-100 border border-oat-300 space-y-2">
+                <div class="flex justify-between text-xs sm:text-sm font-extrabold">
+                  <span>${escapeHtml(b.title)}</span>
+                  <span class="text-sage-600">${b.completedDays}/${b.targetDays} 天</span>
+                </div>
+                <div class="w-full h-3 bg-oat-200 rounded-full overflow-hidden border border-oat-300">
+                  <div class="h-full bg-sage-500 rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('') || `<p class="text-xs text-cocoa-700">尚未建立操練計畫</p>`;
+        } else if (block.id === 'meditation') {
+          addAction = `openMeditationModal()`;
+          bodyHtml = appData.meditations.slice(0, 2).map(m => `
+            <div class="p-3 rounded-xl bg-oat-100 border border-oat-300 text-xs sm:text-sm">
+              <div class="font-extrabold text-cocoa-900">${escapeHtml(m.title)}</div>
+              <div class="text-xs font-bold text-terracotta-600 mt-0.5">${escapeHtml(m.ref)} · ${m.date}</div>
+              <p class="text-cocoa-800 mt-1 line-clamp-2">${escapeHtml(m.insight)}</p>
+            </div>
+          `).join('') || `<p class="text-xs text-cocoa-700">尚無默想紀錄</p>`;
+        } else if (block.type === 'custom') {
+          const cb = appData.customBlocks.find(c => c.id === block.id);
+          addAction = `openEditCustomBlockModal('${block.id}')`;
+          bodyHtml = cb ? `
+            <div class="p-3.5 rounded-xl bg-oat-100 border border-oat-300 text-xs sm:text-sm text-cocoa-900 whitespace-pre-line leading-relaxed min-h-[90px]">
+              ${escapeHtml(cb.content) || '點擊右上角「＋」寫下你的靈修隨筆...'}
+            </div>
+          ` : '';
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-oat-200">
+              <h3 class="serif font-black text-base sm:text-lg text-cocoa-900">${escapeHtml(block.title)}</h3>
+              <div class="flex items-center gap-1">
+                <button onclick="${addAction}" title="新增/編輯" class="w-8 h-8 rounded-lg bg-terracotta-500 text-white text-sm font-black flex items-center justify-center transition">＋</button>
+                <button onclick="moveBlock('${block.id}', -1)" title="往前移" class="w-8 h-8 rounded-lg bg-oat-100 border border-oat-300 text-cocoa-900 text-xs font-bold flex items-center justify-center">↑</button>
+                <button onclick="moveBlock('${block.id}', 1)" title="往後移" class="w-8 h-8 rounded-lg bg-oat-100 border border-oat-300 text-cocoa-900 text-xs font-bold flex items-center justify-center">↓</button>
+                <button onclick="toggleBlockVisibility('${block.id}')" title="隱藏區塊" class="w-8 h-8 rounded-lg bg-oat-100 border border-oat-300 text-cocoa-700 text-xs font-bold flex items-center justify-center">✕</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+          ${block.type === 'builtin' ? `
+            <div class="mt-3 pt-2.5 border-t border-oat-200 text-right">
+              <button onclick="switchTab('${block.id}')" class="px-3 py-1.5 rounded-lg bg-oat-100 hover:bg-oat-200 text-xs font-extrabold text-cocoa-900">進入完整區塊 →</button>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function moveBlock(id, dir) {
+      const idx = appData.dashboardBlocks.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= appData.dashboardBlocks.length) return;
+      const temp = appData.dashboardBlocks[idx];
+      appData.dashboardBlocks[idx] = appData.dashboardBlocks[newIdx];
+      appData.dashboardBlocks[newIdx] = temp;
+      saveData();
+      renderDashboard();
+    }
+
+    function toggleBlockVisibility(id) {
+      const b = appData.dashboardBlocks.find(x => x.id === id);
+      if (b) {
+        b.visible = !b.visible;
+        saveData();
+        renderDashboard();
+        showToast(b.visible ? `已顯示「${b.title}」` : `已隱藏「${b.title}」`);
+      }
+    }
+
+    function openBlockManagerModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="serif text-lg font-black text-cocoa-900">🧩 首頁區塊增減與排序</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-oat-200 font-bold">✕</button>
+          </div>
+          <p class="text-xs font-semibold text-cocoa-700">勾選要在首頁顯示的區塊，隱藏不會刪除你的資料：</p>
+          <div class="space-y-2">
+            ${appData.dashboardBlocks.map(b => `
+              <div class="flex items-center justify-between p-3 rounded-xl bg-oat-100 border-2 border-oat-300">
+                <label class="flex items-center gap-3 text-sm font-bold text-cocoa-900 cursor-pointer">
+                  <input type="checkbox" ${b.visible ? 'checked' : ''} onchange="toggleBlockVisibility('${b.id}')" class="w-5 h-5 accent-terracotta-500">
+                  <span>${escapeHtml(b.title)}</span>
+                </label>
+                ${b.type === 'custom' ? `<button onclick="deleteCustomBlock('${b.id}')" class="text-xs font-bold text-red-700 underline">刪除</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2 flex justify-end">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">完成</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openAddCustomBlockModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">＋ 新增專屬靈修小區塊</h3>
+          <div>
+            <label class="block text-xs font-bold mb-1">區塊標題（例如：🎵 敬拜詩歌領受）</label>
+            <input id="cbTitle" type="text" placeholder="輸入區塊標題..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">初始內容</label>
+            <textarea id="cbContent" rows="4" placeholder="寫下你想放在首頁隨時提醒的內容..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveNewCustomBlock()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">建立區塊</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewCustomBlock() {
+      const title = document.getElementById('cbTitle').value.trim();
+      const content = document.getElementById('cbContent').value.trim();
+      if (!title) return showToast('請輸入區塊標題');
+      const id = 'custom_' + Date.now();
+      appData.customBlocks.push({ id, title, content });
+      appData.dashboardBlocks.push({ id, title, visible: true, type: 'custom' });
+      saveData();
+      closeModal();
+      renderDashboard();
+      showToast('✨ 已新增自訂區塊！');
+    }
+
+    function openEditCustomBlockModal(id) {
+      const cb = appData.customBlocks.find(c => c.id === id);
+      if (!cb) return;
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">編輯「${escapeHtml(cb.title)}」</h3>
+          <textarea id="editCbContent" rows="6" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${escapeHtml(cb.content)}</textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="updateCustomBlock('${id}')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存內容</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function updateCustomBlock(id) {
+      const cb = appData.customBlocks.find(c => c.id === id);
+      if (cb) {
+        cb.content = document.getElementById('editCbContent').value;
+        saveData();
+        closeModal();
+        renderDashboard();
+        showToast('✅ 已更新區塊內容');
+      }
+    }
+
+    function deleteCustomBlock(id) {
+      appData.customBlocks = appData.customBlocks.filter(c => c.id !== id);
+      appData.dashboardBlocks = appData.dashboardBlocks.filter(b => b.id !== id);
+      saveData();
+      openBlockManagerModal();
+      renderDashboard();
+    }
+
+    // ==================== 2. MOOD & GRATITUDE CALENDAR ====================
+    let currentMoodYear = 2026;
+    let currentMoodMonth = 11;
+    let selectedMoodDate = '2026-12-09';
+
+    function changeMoodMonth(delta) {
+      currentMoodMonth += delta;
+      if (currentMoodMonth < 0) { currentMoodMonth = 11; currentMoodYear--; }
+      if (currentMoodMonth > 11) { currentMoodMonth = 0; currentMoodYear++; }
+      renderMoodCalendar();
+    }
+
+    function goTodayMoodMonth() {
+      const now = new Date();
+      currentMoodYear = now.getFullYear();
+      currentMoodMonth = now.getMonth();
+      selectedMoodDate = now.toISOString().split('T')[0];
+      renderMoodCalendar();
+    }
+
+    function renderMoodCalendar() {
+      const monthStr = `${currentMoodYear}-${String(currentMoodMonth + 1).padStart(2, '0')}`;
+      document.getElementById('moodMonthTitle').textContent = `${currentMoodYear}年 ${currentMoodMonth + 1}月`;
+
+      const monthEntries = appData.moodLogs.filter(m => m.date.startsWith(monthStr));
+      const entryMap = {};
+      monthEntries.forEach(e => { entryMap[e.date] = e; });
+
+      const statsBox = document.getElementById('moodMonthStats');
+      statsBox.innerHTML = Object.entries(MOOD_TYPES).map(([key, info]) => {
+        const count = monthEntries.filter(e => e.mood === key).length;
+        return `<span class="px-2.5 py-1 rounded-full border-2 ${info.bg} font-bold">${info.emoji} ${info.label} <strong>${count}</strong></span>`;
+      }).join('');
+
+      const firstDay = new Date(currentMoodYear, currentMoodMonth, 1).getDay();
+      const daysInMonth = new Date(currentMoodYear, currentMoodMonth + 1, 0).getDate();
+      const grid = document.getElementById('moodCalendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div class="h-14 sm:h-20 rounded-xl bg-oat-100/50"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${monthStr}-${String(d).padStart(2, '0')}`;
+        const entry = entryMap[dateStr];
+        const isSelected = selectedMoodDate === dateStr;
+        const mt = entry ? (MOOD_TYPES[entry.mood] || MOOD_TYPES.peace) : null;
+
+        const cell = document.createElement('button');
+        cell.onclick = () => { selectedMoodDate = dateStr; renderMoodCalendar(); };
+        cell.className = `h-14 sm:h-20 rounded-xl p-1 sm:p-1.5 border-2 text-left flex flex-col justify-between transition ${
+          isSelected ? 'ring-2 ring-terracotta-500 border-terracotta-500 bg-white shadow-md' :
+          entry ? `${mt.bg}` : 'bg-oat-100 border-oat-300/70 hover:bg-oat-200'
+        }`;
+
+        cell.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs sm:text-sm font-black ${isSelected ? 'text-terracotta-600' : 'text-cocoa-900'}">${d}</span>
+            ${entry ? `<span class="text-base sm:text-xl leading-none">${mt.emoji}</span>` : ''}
+          </div>
+          ${entry ? `<div class="text-[11px] font-medium leading-tight line-clamp-2 hidden sm:block">${escapeHtml(entry.gratitude)}</div>` : ''}
+        `;
+        grid.appendChild(cell);
+      }
+
+      renderSelectedMoodDay();
+
+      document.getElementById('monthEntryCount').textContent = `${monthEntries.length} 筆紀錄`;
+      const listBox = document.getElementById('moodMonthlyList');
+      if (monthEntries.length === 0) {
+        listBox.innerHTML = `<div class="col-span-2 text-center py-6 text-xs sm:text-sm font-semibold text-cocoa-700">這個月還沒有心情與感恩紀錄，點擊右上方按鈕寫下第一筆吧！</div>`;
+      } else {
+        const sorted = [...monthEntries].sort((a,b) => b.date.localeCompare(a.date));
+        listBox.innerHTML = sorted.map(e => {
+          const mt = MOOD_TYPES[e.mood] || MOOD_TYPES.peace;
+          return `
+            <div onclick="selectedMoodDate='${e.date}'; renderMoodCalendar();" class="p-3.5 rounded-xl bg-oat-100 border-2 border-oat-300 hover:border-terracotta-500 cursor-pointer transition space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${mt.bg}">${mt.emoji} ${mt.label}</span>
+                <span class="text-xs text-cocoa-800 font-bold">${e.date}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-cocoa-900 font-bold">🌻 感恩：${escapeHtml(e.gratitude)}</p>
+              ${e.note ? `<p class="text-xs text-cocoa-700">💭 隨筆：${escapeHtml(e.note)}</p>` : ''}
+              ${e.verse ? `<div class="text-xs text-terracotta-600 font-extrabold">📖 ${escapeHtml(e.verse)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderSelectedMoodDay() {
+      const box = document.getElementById('moodSelectedDayCard');
+      const entry = appData.moodLogs.find(m => m.date === selectedMoodDate);
+
+      if (!entry) {
+        box.innerHTML = `
+          <div class="text-center py-5 space-y-3">
+            <div class="text-3xl">🕯️</div>
+            <div class="serif font-black text-base sm:text-lg text-cocoa-900">${selectedMoodDate}</div>
+            <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">這一天還沒有留下心情與感恩紀錄。<br>無論今天過得如何，神都願意傾聽你的心聲。</p>
+            <button onclick="openMoodModal('${selectedMoodDate}')" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              ＋ 記錄這一天的心情與感恩
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const mt = MOOD_TYPES[entry.mood] || MOOD_TYPES.peace;
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b-2 border-oat-200 pb-3">
+          <div>
+            <div class="text-xs font-bold text-cocoa-700">${entry.date}</div>
+            <div class="serif text-lg sm:text-xl font-black text-cocoa-900 mt-0.5">${mt.emoji} ${mt.label}</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openMoodModal('${entry.date}')" class="px-3 py-1.5 rounded-lg bg-oat-200 border border-oat-300 text-xs font-bold">編輯</button>
+            <button onclick="deleteMoodLog('${entry.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-bold">刪除</button>
+          </div>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-amber-50 border-2 border-amber-300">
+            <div class="font-extrabold text-amber-950 mb-1">🌻 今日最感恩的一件事</div>
+            <p class="text-cocoa-900 font-medium leading-relaxed">${escapeHtml(entry.gratitude)}</p>
+          </div>
+          ${entry.note ? `
+            <div class="p-3.5 rounded-xl bg-oat-100 border border-oat-300">
+              <div class="font-extrabold text-cocoa-900 mb-1">💭 給自己與神的真實心聲</div>
+              <p class="text-cocoa-800 leading-relaxed whitespace-pre-line">${escapeHtml(entry.note)}</p>
+            </div>
+          ` : ''}
+          ${entry.verse ? `
+            <div class="text-terracotta-600 font-extrabold flex items-center gap-1.5 pt-1">
+              <span>📖 陪伴今日的經文：</span><span>${escapeHtml(entry.verse)}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function openMoodModal(datePrefill) {
+      const targetDate = datePrefill || new Date().toISOString().split('T')[0];
+      const existing = appData.moodLogs.find(m => m.date === targetDate);
+      const selectedMood = existing ? existing.mood : 'peace';
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="serif text-lg font-black text-cocoa-900">🌤️ 記錄心情與感恩</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-oat-200 font-bold">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">日期</label>
+            <input id="moodDateInput" type="date" value="${targetDate}" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">今天內心的天氣如何？</label>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              ${Object.entries(MOOD_TYPES).map(([key, info]) => `
+                <label class="cursor-pointer">
+                  <input type="radio" name="moodRadio" value="${key}" ${selectedMood === key ? 'checked' : ''} class="peer hidden">
+                  <div class="p-2.5 rounded-xl border-2 border-oat-300 bg-oat-100 text-center peer-checked:ring-2 peer-checked:ring-terracotta-500 peer-checked:border-terracotta-500 peer-checked:bg-white transition">
+                    <div class="text-2xl">${info.emoji}</div>
+                    <div class="text-xs font-bold mt-1">${info.label}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">🌻 今天最感恩的一件事</label>
+            <textarea id="moodGratitudeInput" rows="2" placeholder="再小的恩典都值得被記住..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${existing ? escapeHtml(existing.gratitude) : ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">💭 想對自己或神說的話（選填）</label>
+            <textarea id="moodNoteInput" rows="3" placeholder="誠實寫下今天的感受、疲憊或喜樂..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${existing ? escapeHtml(existing.note) : ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">📖 陪伴今日的經文（選填）</label>
+            <input id="moodVerseInput" type="text" value="${existing ? escapeHtml(existing.verse) : ''}" placeholder="例如：詩篇 23:1" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveMoodLog()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存今日溫度</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveMoodLog() {
+      const date = document.getElementById('moodDateInput').value;
+      const moodEl = document.querySelector('input[name="moodRadio"]:checked');
+      const mood = moodEl ? moodEl.value : 'peace';
+      const gratitude = document.getElementById('moodGratitudeInput').value.trim();
+      const note = document.getElementById('moodNoteInput').value.trim();
+      const verse = document.getElementById('moodVerseInput').value.trim();
+
+      if (!date || !gratitude) return showToast('請填寫日期與今日感恩事項');
+
+      const existingIdx = appData.moodLogs.findIndex(m => m.date === date);
+      if (existingIdx !== -1) {
+        appData.moodLogs[existingIdx] = { ...appData.moodLogs[existingIdx], date, mood, gratitude, note, verse };
+      } else {
+        appData.moodLogs.push({ id: 'm_' + Date.now(), date, mood, gratitude, note, verse });
+      }
+
+      selectedMoodDate = date;
+      const parts = date.split('-');
+      currentMoodYear = parseInt(parts[0], 10);
+      currentMoodMonth = parseInt(parts[1], 10) - 1;
+
+      saveData();
+      closeModal();
+      renderMoodCalendar();
+      renderDashboard();
+      showToast('🌤️ 已溫柔保存今日的心情與感恩！');
+    }
+
+    function deleteMoodLog(id) {
+      if (!confirm('確定要刪除這筆心情紀錄嗎？')) return;
+      appData.moodLogs = appData.moodLogs.filter(m => m.id !== id);
+      saveData();
+      renderMoodCalendar();
+      renderDashboard();
+      showToast('已刪除紀錄');
+    }
+
+    // ==================== 3. GRACE REVIEW TIMELINE ====================
+    function getAllGraceItems() {
+      const items = [];
+      appData.moodLogs.forEach(m => {
+        const mt = MOOD_TYPES[m.mood] || MOOD_TYPES.peace;
+        items.push({
+          cat: 'mood',
+          badge: `${mt.emoji} 心情與感恩 · ${mt.label}`,
+          date: m.date,
+          title: `感恩：${m.gratitude}`,
+          body: m.note || (m.verse ? `陪伴經文：${m.verse}` : '')
+        });
+      });
+      appData.qtShares.forEach(q => {
+        items.push({
+          cat: 'qt',
+          badge: '☕ QT 靈修分享',
+          date: q.date,
+          title: `QT 領受：${q.verseRef}`,
+          body: `${q.reflection}${q.prayer ? `\n\n🙏 回應禱告：${q.prayer}` : ''}`
+        });
+      });
+      appData.meditations.forEach(m => {
+        items.push({
+          cat: 'meditation',
+          badge: '✨ 經文默想',
+          date: m.date,
+          title: `${m.title}（${m.ref}）`,
+          body: m.insight
+        });
+      });
+      appData.memorize.forEach(v => {
+        items.push({
+          cat: 'memorize',
+          badge: '📖 背經記錄',
+          date: '持續背誦中',
+          title: `${v.ref}（已複習 ${v.count} 次）`,
+          body: v.text
+        });
+      });
+      appData.prayers.forEach(p => {
+        items.push({
+          cat: 'prayer',
+          badge: p.status === 'answered' ? '🎉 禱告已蒙應允' : '🙏 代禱守望',
+          date: p.date,
+          title: p.title,
+          body: p.testimony ? `【神成就的見證】${p.testimony}` : p.detail
+        });
+      });
+      appData.breakthroughs.forEach(b => {
+        items.push({
+          cat: 'breakthrough',
+          badge: '🌱 生命突破',
+          date: `進度 ${b.completedDays}/${b.targetDays} 天`,
+          title: b.title,
+          body: b.reflection
+        });
+      });
+      appData.pastoralPhotos.forEach(ph => {
+        items.push({
+          cat: 'pastoral',
+          badge: '📸 牧養溫馨相簿',
+          date: ph.date,
+          title: ph.title,
+          body: ph.caption,
+          image: ph.image
+        });
+      });
+      appData.sermons.forEach(s => {
+        items.push({
+          cat: 'sermon',
+          badge: '🎙️ 講道筆記',
+          date: s.date,
+          title: `${s.title}（${s.verse}）`,
+          body: s.outline
+        });
+      });
+      return items;
+    }
+
+    function pickRandomGrace() {
+      const all = getAllGraceItems();
+      const box = document.getElementById('randomGraceBox');
+      if (all.length === 0) {
+        box.innerHTML = `<p class="text-sm font-bold text-cocoa-700">目前還沒有足夠的紀錄可以回顧。</p>`;
+        return;
+      }
+      const pick = all[Math.floor(Math.random() * all.length)];
+      box.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-amber-900 font-extrabold mb-2">
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300">${pick.badge}</span>
+          <span>${pick.date}</span>
+        </div>
+        <h3 class="serif text-lg sm:text-xl font-black text-cocoa-900 mb-2">${escapeHtml(pick.title)}</h3>
+        <p class="text-sm sm:text-base text-cocoa-900 leading-relaxed whitespace-pre-line">${escapeHtml(pick.body)}</p>
+        ${pick.image ? `<img src="${pick.image}" class="mt-3 max-h-52 rounded-xl object-cover border-2 border-oat-300">` : ''}
+      `;
+    }
+
+    function renderReviewTimeline() {
+      const kw = document.getElementById('reviewSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('reviewCategoryFilter').value;
+      let items = getAllGraceItems();
+
+      if (cat !== 'all') items = items.filter(i => i.cat === cat);
+      if (kw) items = items.filter(i => (i.title + ' ' + i.body).toLowerCase().includes(kw));
+
+      items.sort((a, b) => b.date.localeCompare(a.date));
+      const container = document.getElementById('reviewTimelineContainer');
+      container.innerHTML = items.length ? items.map(i => `
+        <div class="clear-card rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-oat-200 text-cocoa-900 font-extrabold">${i.badge}</span>
+            <span class="font-bold text-cocoa-700">${i.date}</span>
+          </div>
+          <h4 class="serif font-black text-base sm:text-lg text-cocoa-900">${escapeHtml(i.title)}</h4>
+          <p class="text-xs sm:text-sm text-cocoa-800 whitespace-pre-line leading-relaxed">${escapeHtml(i.body)}</p>
+          ${i.image ? `<img src="${i.image}" class="mt-2 max-h-52 rounded-xl object-cover border-2 border-oat-300">` : ''}
+        </div>
+      `).join('') : `<div class="clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">找不到符合條件的回顧紀錄</div>`;
+    }
+
+    // ==================== 4. MEMORIZE ====================
+    let hideVersesMode = false;
+
+    function toggleHideVerses() {
+      hideVersesMode = !hideVersesMode;
+      const btn = document.getElementById('toggleHideVerseBtn');
+      btn.textContent = hideVersesMode ? '👁️ 顯示所有經文' : '🙈 遮蔽背誦模式';
+      btn.classList.toggle('bg-terracotta-500', hideVersesMode);
+      btn.classList.toggle('text-white', hideVersesMode);
+      renderMemorize();
+    }
+
+    function renderMemorize() {
+      const list = document.getElementById('memorizeList');
+      list.innerHTML = appData.memorize.map(v => `
+        <div class="clear-card border-l-8 border-l-terracotta-500 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="serif font-black text-base sm:text-lg text-terracotta-600">${escapeHtml(v.ref)}</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-oat-200 text-cocoa-900">${escapeHtml(v.status)}</span>
+            </div>
+            <div onclick="this.classList.remove('blur-sm', 'select-none')" class="${hideVersesMode ? 'blur-sm select-none cursor-pointer bg-oat-200 p-3.5 rounded-xl' : ''} transition">
+              <p class="text-sm sm:text-base text-cocoa-900 font-medium leading-relaxed">${escapeHtml(v.text)}</p>
+              ${v.image ? `<img src="${v.image}" class="mt-3 max-h-48 rounded-xl object-contain border-2 border-oat-300">` : ''}
+            </div>
+            ${hideVersesMode ? `<p class="text-xs font-bold text-terracotta-600 mt-1.5">👆 先在心中背誦，點擊模糊區域即可翻開核對</p>` : ''}
+          </div>
+          <div class="pt-3 border-t-2 border-oat-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1">${(v.tags || []).map(t => `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-oat-100 border border-oat-300">#${escapeHtml(t)}</span>`).join('')}</div>
+            <div class="flex items-center gap-2">
+              <button onclick="incMemorizeCount('${v.id}')" class="px-3.5 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">＋1 完成複習 (${v.count})</button>
+              <button onclick="deleteItem('memorize', '${v.id}', renderMemorize)" class="px-2 py-2 text-xs font-bold text-red-700">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function incMemorizeCount(id) {
+      const v = appData.memorize.find(x => x.id === id);
+      if (v) {
+        v.count++;
+        if (v.count >= 10) v.status = '✅ 已刻在心版';
+        else if (v.count >= 3) v.status = '🔄 複習中';
+        saveData();
+        renderMemorize();
+        showToast(`🎉 太棒了！《${v.ref}》已累積背誦 ${v.count} 次`);
+      }
+    }
+
+    function openMemorizeModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">📖 新增背誦經文</h3>
+          <div>
+            <label class="block text-xs font-bold mb-1">經文出處</label>
+            <input id="memRef" type="text" placeholder="例如：詩篇 23:1-3" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">經文內容</label>
+            <textarea id="memText" rows="3" placeholder="貼上經文原文..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">上傳經文圖片 / 截圖（選填）</label>
+            <input id="memImg" type="file" accept="image/*" class="w-full text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">主題標籤（用逗號分隔）</label>
+            <input id="memTags" type="text" placeholder="例如：平安, 信心, 得勝" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveMemorize()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存經文</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveMemorize() {
+      const ref = document.getElementById('memRef').value.trim();
+      const text = document.getElementById('memText').value.trim();
+      const tags = document.getElementById('memTags').value.split(/[,，\s]+/).filter(Boolean);
+      const fileInput = document.getElementById('memImg');
+
+      if (!ref) return showToast('請填寫經文出處');
+
+      const finish = (imgData) => {
+        appData.memorize.unshift({ id: 'v_' + Date.now(), ref, text, status: '🆕 剛開始背', count: 0, tags, image: imgData || '' });
+        saveData();
+        closeModal();
+        renderMemorize();
+        showToast('📖 已加入背經記錄庫');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], finish);
+      } else {
+        finish('');
+      }
+    }
+
+    // ==================== 5. MEDITATION ====================
+    let activeMedTag = 'all';
+
+    function renderMeditations() {
+      const kw = document.getElementById('meditationSearch').value.trim().toLowerCase();
+      const allTags = new Set();
+      appData.meditations.forEach(m => (m.tags || []).forEach(t => allTags.add(t)));
+
+      const tagBar = document.getElementById('meditationTagBar');
+      tagBar.innerHTML = `<button onclick="activeMedTag='all'; renderMeditations();" class="px-3 py-1.5 rounded-full text-xs font-bold ${activeMedTag==='all' ? 'bg-terracotta-500 text-white' : 'bg-oat-200 text-cocoa-900'}">全部</button>` +
+        Array.from(allTags).map(t => `<button onclick="activeMedTag='${t}'; renderMeditations();" class="px-3 py-1.5 rounded-full text-xs font-bold ${activeMedTag===t ? 'bg-terracotta-500 text-white' : 'bg-oat-200 text-cocoa-900'}">#${escapeHtml(t)}</button>`).join('');
+
+      let list = appData.meditations;
+      if (activeMedTag !== 'all') list = list.filter(m => (m.tags || []).includes(activeMedTag));
+      if (kw) list = list.filter(m => (m.title + ' ' + m.ref + ' ' + m.insight).toLowerCase().includes(kw));
+
+      document.getElementById('meditationList').innerHTML = list.map(m => `
+        <div class="clear-card border-l-8 border-l-navy-600 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-terracotta-600">${escapeHtml(m.ref)} · ${m.date}</span>
+              <h3 class="serif text-lg sm:text-xl font-black text-cocoa-900 mt-0.5">${escapeHtml(m.title)}</h3>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="copyText(${JSON.stringify(m.shareText || m.insight)})" class="px-3.5 py-2 rounded-xl bg-honey-400 text-cocoa-900 text-xs font-extrabold transition">📋 複製分享短文</button>
+              <button onclick="deleteItem('meditations', '${m.id}', renderMeditations)" class="px-2 py-2 text-xs font-bold text-red-700">刪除</button>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-cocoa-900 leading-relaxed whitespace-pre-line">${escapeHtml(m.insight)}</p>
+          <div class="flex flex-wrap gap-1.5">${(m.tags || []).map(t => `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-oat-100 border border-oat-300">#${escapeHtml(t)}</span>`).join('')}</div>
+        </div>
+      `).join('');
+    }
+
+    function openMeditationModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">✨ 寫下今日經文默想</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">經文出處</label>
+              <input id="medRef" type="text" placeholder="例如：約翰福音 15:5" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">主題標籤（講道搜尋用）</label>
+              <input id="medTags" type="text" placeholder="例如：連結, 結果子, 恩典" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">感動標題（一句話總結亮光）</label>
+            <input id="medTitle" type="text" placeholder="寫下今天神對你說的核心信息..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">私密深度默想筆記</label>
+            <textarea id="medInsight" rows="4" placeholder="誠實記錄聖靈的光照與反省..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">給小組員的分享短文版（選填）</label>
+            <textarea id="medShare" rows="2" placeholder="整理成一段溫暖的話，方便一鍵複製發到群組..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveMeditation()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存默想</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveMeditation() {
+      const ref = document.getElementById('medRef').value.trim();
+      const title = document.getElementById('medTitle').value.trim();
+      const insight = document.getElementById('medInsight').value.trim();
+      const shareText = document.getElementById('medShare').value.trim();
+      const tags = document.getElementById('medTags').value.split(/[,，\s]+/).filter(Boolean);
+      if (!title || !insight) return showToast('請填寫感動標題與默想內容');
+      appData.meditations.unshift({
+        id: 'med_' + Date.now(),
+        title,
+        ref,
+        date: new Date().toISOString().split('T')[0],
+        tags,
+        insight,
+        shareText: shareText || `【${ref}】${title}\n${insight}`
+      });
+      saveData();
+      closeModal();
+      renderMeditations();
+      showToast('✨ 已收錄至經文默想靈感庫');
+    }
+
+    // ==================== 6. BREAKTHROUGH ====================
+    function renderBreakthroughs() {
+      document.getElementById('breakthroughList').innerHTML = appData.breakthroughs.map(b => {
+        const pct = Math.min(100, Math.round((b.completedDays / b.targetDays) * 100));
+        return `
+          <div class="clear-card border-l-8 border-l-sage-500 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">${escapeHtml(b.area)}</span>
+                <h3 class="serif text-lg font-black text-cocoa-900 mt-1.5">${escapeHtml(b.title)}</h3>
+              </div>
+              <button onclick="deleteItem('breakthroughs', '${b.id}', renderBreakthroughs)" class="text-xs font-bold text-red-700">刪除</button>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs sm:text-sm font-extrabold">
+                <span>恩典操練累積</span>
+                <span class="text-sage-600">${b.completedDays} / ${b.targetDays} 天 (${pct}%)</span>
+              </div>
+              <div class="w-full h-3 bg-oat-200 rounded-full overflow-hidden border border-oat-300">
+                <div class="h-full bg-sage-500 rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-cocoa-900 bg-oat-100 border border-oat-300 p-3 rounded-xl leading-relaxed">${escapeHtml(b.reflection)}</p>
+            <div class="flex justify-end">
+              <button onclick="incBreakthrough('${b.id}')" class="px-4 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">🌱 今日靠主跨出一步 (+1天)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function incBreakthrough(id) {
+      const b = appData.breakthroughs.find(x => x.id === id);
+      if (b) {
+        b.completedDays++;
+        saveData();
+        renderBreakthroughs();
+        showToast('🌱 感謝主！又累積了一天的恩典足跡');
+      }
+    }
+
+    function openBreakthroughModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">🌱 建立生命突破操練</h3>
+          <div>
+            <label class="block text-xs font-bold mb-1">操練主題</label>
+            <input id="btTitle" type="text" placeholder="例如：14天練習每天留 30 分鐘純粹休息不自責" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">成長領域</label>
+              <input id="btArea" type="text" value="人際界線與自我接納" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">目標天數</label>
+              <input id="btDays" type="number" value="21" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">操練初衷與禱告</label>
+            <textarea id="btRefl" rows="3" placeholder="寫下你希望神在這段時間如何修剪與帶領你..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveBreakthrough()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">開始操練</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveBreakthrough() {
+      const title = document.getElementById('btTitle').value.trim();
+      const area = document.getElementById('btArea').value.trim();
+      const targetDays = parseInt(document.getElementById('btDays').value, 10) || 21;
+      const reflection = document.getElementById('btRefl').value.trim();
+      if (!title) return showToast('請輸入操練主題');
+      appData.breakthroughs.unshift({ id: 'b_' + Date.now(), title, area, targetDays, completedDays: 0, reflection });
+      saveData();
+      closeModal();
+      renderBreakthroughs();
+      showToast('🌱 新的恩典操練已建立！');
+    }
+
+    // ==================== 7. PASTORAL CARE & PHOTO ALBUM ====================
+    let pastoralViewMode = 'table';
+
+    function switchPastoralView(mode) {
+      pastoralViewMode = mode;
+      document.getElementById('pViewTableBtn').className = mode === 'table' ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition';
+      document.getElementById('pViewCardsBtn').className = mode === 'cards' ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition';
+      document.getElementById('pViewAlbumBtn').className = mode === 'album' ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition';
+
+      document.getElementById('pastoralFilterBar').classList.toggle('hidden', mode === 'album');
+      document.getElementById('pastoralTableView').classList.toggle('hidden', mode !== 'table');
+      document.getElementById('pastoralCardsView').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('pastoralAlbumView').classList.toggle('hidden', mode !== 'album');
+      renderPastoral();
+    }
+
+    function renderPastoral() {
+      document.getElementById('albumCountBadge').textContent = appData.pastoralPhotos.length;
+
+      const kw = document.getElementById('pastoralSearch').value.trim().toLowerCase();
+      const st = document.getElementById('pastoralStatusFilter').value;
+      let list = appData.pastoral;
+      if (st !== 'all') list = list.filter(p => p.status === st);
+      if (kw) list = list.filter(p => (p.name + ' ' + p.group + ' ' + p.summary).toLowerCase().includes(kw));
+
+      const statusBadge = {
+        urgent: `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-100 border border-red-300 text-red-800">🔴 迫切關懷</span>`,
+        followup: `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 border border-amber-300 text-amber-950">🟡 近期追蹤</span>`,
+        stable: `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 border border-emerald-300 text-emerald-950">🟢 穩定成長</span>`
+      };
+
+      // Desktop Table
+      document.getElementById('pastoralTableBody').innerHTML = list.map(p => `
+        <tr class="hover:bg-oat-100 transition">
+          <td class="py-3.5 px-4 whitespace-nowrap">${statusBadge[p.status]}</td>
+          <td class="py-3.5 px-4">
+            <div class="font-extrabold text-cocoa-900">${escapeHtml(p.name)}</div>
+            <div class="text-xs font-semibold text-cocoa-700">${escapeHtml(p.group)}</div>
+          </td>
+          <td class="py-3.5 px-4 text-xs font-bold text-cocoa-800 whitespace-nowrap">${p.lastDate}</td>
+          <td class="py-3.5 px-4 text-sm text-cocoa-900 max-w-xs">${escapeHtml(p.summary)}</td>
+          <td class="py-3.5 px-4 text-xs font-extrabold text-terracotta-600 whitespace-nowrap">${p.nextDate || '-'}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+            <button onclick="sendPastoralToPrayer('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold transition">🙏 轉代禱</button>
+            <button onclick="openPastoralModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-oat-200 text-cocoa-900 text-xs font-bold">編輯</button>
+            <button onclick="deleteItem('pastoral', '${p.id}', renderPastoral)" class="text-xs font-bold text-red-700">刪除</button>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="6" class="py-8 text-center text-sm font-bold text-cocoa-700">目前沒有符合條件的牧養名單</td></tr>`;
+
+      // Mobile High-Contrast List Cards
+      document.getElementById('pastoralMobileListBody').innerHTML = list.map(p => `
+        <div class="clear-card rounded-2xl p-4 space-y-2.5 border-l-8 ${p.status==='urgent'?'border-l-red-500':p.status==='followup'?'border-l-amber-500':'border-l-emerald-600'}">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="serif font-black text-base text-cocoa-900">${escapeHtml(p.name)}</span>
+              <span class="text-xs font-bold text-cocoa-700 ml-1.5">· ${escapeHtml(p.group)}</span>
+            </div>
+            ${statusBadge[p.status]}
+          </div>
+          <p class="text-sm text-cocoa-900 bg-oat-100 p-3 rounded-xl border border-oat-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+          <div class="flex items-center justify-between text-xs font-bold text-cocoa-700 pt-1">
+            <span>最近：${p.lastDate} ｜ 下次：<span class="text-terracotta-600">${p.nextDate || '待定'}</span></span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button onclick="sendPastoralToPrayer('${p.id}')" class="py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs font-extrabold">🙏 轉代禱</button>
+            <button onclick="openPastoralModal('${p.id}')" class="py-2 rounded-xl bg-oat-200 border border-oat-300 text-cocoa-900 text-xs font-bold">✏️ 編輯</button>
+            <button onclick="deleteItem('pastoral', '${p.id}', renderPastoral)" class="py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">刪除</button>
+          </div>
+        </div>
+      `).join('') || `<div class="clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">目前沒有符合條件的牧養名單</div>`;
+
+      // Detailed Cards view
+      document.getElementById('pastoralCardsView').innerHTML = list.map(p => `
+        <div class="clear-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="serif font-black text-base text-cocoa-900">${escapeHtml(p.name)}</span>
+              <span class="text-xs font-bold text-cocoa-700 ml-1.5">· ${escapeHtml(p.group)}</span>
+            </div>
+            ${statusBadge[p.status]}
+          </div>
+          <p class="text-sm text-cocoa-900 bg-oat-100 p-3 rounded-xl border border-oat-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+          <div class="flex items-center justify-between text-xs font-bold text-cocoa-700 pt-1">
+            <span>最近：${p.lastDate} ｜ 下次：${p.nextDate || '未設定'}</span>
+            <div class="flex gap-3">
+              <button onclick="sendPastoralToPrayer('${p.id}')" class="text-sage-600 font-extrabold underline">🙏 轉入代禱</button>
+              <button onclick="openPastoralModal('${p.id}')" class="text-terracotta-600 font-extrabold underline">編輯</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Album view
+      document.getElementById('pastoralAlbumGrid').innerHTML = appData.pastoralPhotos.map(ph => `
+        <div class="clear-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="${ph.image}" onclick="openPhotoLightbox('${ph.id}')" class="w-full h-52 object-cover cursor-pointer">
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-extrabold">${escapeHtml(ph.tag)}</span>
+                <span class="font-bold text-cocoa-700">${ph.date}</span>
+              </div>
+              <h4 class="serif font-black text-base text-cocoa-900">${escapeHtml(ph.title)}</h4>
+              <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">${escapeHtml(ph.caption)}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-3.5 pt-2.5 border-t-2 border-oat-200 flex justify-between items-center text-xs">
+            <button onclick="copyText(${JSON.stringify(ph.title + '\n' + ph.caption)})" class="px-3 py-1.5 rounded-lg bg-honey-400 text-cocoa-900 font-extrabold">📋 複製分享文案</button>
+            <button onclick="deleteItem('pastoralPhotos', '${ph.id}', renderPastoral)" class="font-bold text-red-700">刪除</button>
+          </div>
+        </div>
+      `).join('') || `<div class="col-span-3 clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">還沒有上傳照片，點擊「📸 上傳牧養照片」珍藏小組聚會或探訪的美好時刻吧！</div>`;
+    }
+
+    function sendPastoralToPrayer(id) {
+      const p = appData.pastoral.find(x => x.id === id);
+      if (!p) return;
+      appData.prayers.unshift({
+        id: 'pr_' + Date.now(),
+        title: `為 ${p.name}（${p.group}）代禱`,
+        status: p.status === 'urgent' ? 'urgent' : 'ongoing',
+        date: new Date().toISOString().split('T')[0],
+        detail: p.summary,
+        testimony: ''
+      });
+      saveData();
+      showToast(`🙏 已將「${p.name}」的需要加入代禱牆！`);
+    }
+
+    function copyPastoralSummary() {
+      const lines = ['【牧養關懷週報摘要】'];
+      appData.pastoral.forEach(p => {
+        const st = p.status === 'urgent' ? '🔴迫切' : p.status === 'followup' ? '🟡追蹤' : '🟢穩定';
+        lines.push(`• [${st}] ${p.name}（${p.group}）：${p.summary}（下次追蹤：${p.nextDate || '待定'}）`);
+      });
+      copyText(lines.join('\n'));
+    }
+
+    function openPastoralModal(editId) {
+      const p = editId ? appData.pastoral.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">${p ? '編輯關懷紀錄' : '🤝 新增牧養關懷紀錄'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">弟兄姊妹姓名</label>
+              <input id="pasName" type="text" value="${p ? escapeHtml(p.name) : ''}" placeholder="例如：王小明弟兄" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">所屬小組 / 牧區</label>
+              <input id="pasGroup" type="text" value="${p ? escapeHtml(p.group) : '喜樂小組'}" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold mb-1">關懷狀態</label>
+              <select id="pasStatus" class="w-full px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-xs font-bold">
+                <option value="urgent" ${p?.status==='urgent'?'selected':''}>🔴 迫切關懷中</option>
+                <option value="followup" ${p?.status==='followup'?'selected':''}>🟡 需近期追蹤</option>
+                <option value="stable" ${p?.status==='stable'?'selected':''}>🟢 穩定成長</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">最近關懷日</label>
+              <input id="pasLast" type="date" value="${p ? p.lastDate : new Date().toISOString().split('T')[0]}" class="w-full px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">下次追蹤日</label>
+              <input id="pasNext" type="date" value="${p ? p.nextDate : ''}" class="w-full px-3 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-xs font-bold">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">近況摘要與核心代禱需要</label>
+            <textarea id="pasSummary" rows="3" placeholder="記錄探訪、電話或聚會後的觀察與需要..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${p ? escapeHtml(p.summary) : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="savePastoral('${editId || ''}')" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存紀錄</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function savePastoral(editId) {
+      const name = document.getElementById('pasName').value.trim();
+      const group = document.getElementById('pasGroup').value.trim();
+      const status = document.getElementById('pasStatus').value;
+      const lastDate = document.getElementById('pasLast').value;
+      const nextDate = document.getElementById('pasNext').value;
+      const summary = document.getElementById('pasSummary').value.trim();
+      if (!name) return showToast('請輸入姓名');
+
+      if (editId) {
+        const idx = appData.pastoral.findIndex(x => x.id === editId);
+        if (idx !== -1) appData.pastoral[idx] = { ...appData.pastoral[idx], name, group, status, lastDate, nextDate, summary };
+      } else {
+        appData.pastoral.unshift({ id: 'p_' + Date.now(), name, group, status, lastDate, nextDate, summary });
+      }
+      saveData();
+      closeModal();
+      renderPastoral();
+      showToast('🤝 已儲存牧養關懷紀錄');
+    }
+
+    function openPhotoModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">📸 上傳牧養溫馨照片</h3>
+          <div>
+            <label class="block text-xs font-bold mb-1">選擇照片</label>
+            <input id="phFile" type="file" accept="image/*" class="w-full text-xs">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">相片標題</label>
+              <input id="phTitle" type="text" placeholder="例如：週五探訪咖啡時光" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">分類標籤</label>
+              <input id="phTag" type="text" value="小組聚會" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">感恩文字 / 分享文案</label>
+            <textarea id="phCaption" rows="3" placeholder="記錄這張照片背後的故事與感謝..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="savePastoralPhoto()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">珍藏照片</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function savePastoralPhoto() {
+      const fileInput = document.getElementById('phFile');
+      const title = document.getElementById('phTitle').value.trim() || '牧養美好時刻';
+      const tag = document.getElementById('phTag').value.trim() || '牧養點滴';
+      const caption = document.getElementById('phCaption').value.trim();
+
+      if (!fileInput.files || !fileInput.files[0]) return showToast('請先選擇一張照片');
+
+      compressImage(fileInput.files[0], (imgData) => {
+        appData.pastoralPhotos.unshift({
+          id: 'ph_' + Date.now(),
+          title,
+          date: new Date().toISOString().split('T')[0],
+          tag,
+          caption,
+          image: imgData
+        });
+        saveData();
+        closeModal();
+        switchPastoralView('album');
+        showToast('📸 已珍藏至牧養溫馨相簿！');
+      });
+    }
+
+    function openPhotoLightbox(id) {
+      const ph = appData.pastoralPhotos.find(x => x.id === id);
+      if (!ph) return;
+      openModal(`
+        <div class="space-y-3">
+          <img src="${ph.image}" class="w-full max-h-[60vh] object-contain rounded-xl bg-oat-100 border border-oat-300">
+          <div class="flex items-center justify-between text-xs font-bold text-cocoa-700">
+            <span>${escapeHtml(ph.tag)}</span>
+            <span>${ph.date}</span>
+          </div>
+          <h3 class="serif text-lg font-black text-cocoa-900">${escapeHtml(ph.title)}</h3>
+          <p class="text-sm text-cocoa-900 leading-relaxed">${escapeHtml(ph.caption)}</p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="copyText(${JSON.stringify(ph.title + '\n' + ph.caption)})" class="px-4 py-2.5 rounded-xl bg-honey-400 text-cocoa-900 text-xs font-extrabold">📋 複製分享文案</button>
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">關閉</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // ==================== 8. PRAYER WALL ====================
+    function renderPrayers() {
+      ['urgent', 'ongoing', 'answered'].forEach(st => {
+        const list = appData.prayers.filter(p => p.status === st);
+        document.getElementById('count-' + st).textContent = list.length;
+        document.getElementById('prayer-' + st).innerHTML = list.map(pr => `
+          <div class="clear-card rounded-2xl p-4 space-y-2.5 ${st === 'answered' ? 'border-l-8 border-l-honey-500' : st === 'urgent' ? 'border-l-8 border-l-red-500' : 'border-l-8 border-l-sage-500'}">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="serif font-black text-base text-cocoa-900">${escapeHtml(pr.title)}</h4>
+              <button onclick="deleteItem('prayers', '${pr.id}', renderPrayers)" class="text-xs font-bold text-red-700">✕</button>
+            </div>
+            <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">${escapeHtml(pr.detail)}</p>
+            ${pr.testimony ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950"><strong>🎉 神的應允：</strong>${escapeHtml(pr.testimony)}</div>` : ''}
+            <div class="pt-2 border-t border-oat-200 flex items-center justify-between text-xs">
+              <span class="font-bold text-cocoa-700">${pr.date}</span>
+              ${st !== 'answered' ? `<button onclick="markPrayerAnswered('${pr.id}')" class="px-3 py-1.5 rounded-xl bg-honey-400 text-cocoa-900 font-extrabold">🎉 記錄神已應允</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function markPrayerAnswered(id) {
+      const pr = appData.prayers.find(x => x.id === id);
+      if (!pr) return;
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">🎉 數算恩典：記錄神垂聽禱告</h3>
+          <p class="text-xs sm:text-sm text-cocoa-800">代禱事項：<strong>${escapeHtml(pr.title)}</strong></p>
+          <div>
+            <label class="block text-xs font-bold mb-1">寫下神奇妙的回應與見證（未來可作為講道見證素材）</label>
+            <textarea id="prTestimonyInput" rows="4" placeholder="記錄神如何成就這件事..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="confirmPrayerAnswered('${id}')" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">將榮耀歸給神</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmPrayerAnswered(id) {
+      const pr = appData.prayers.find(x => x.id === id);
+      if (pr) {
+        pr.status = 'answered';
+        pr.testimony = document.getElementById('prTestimonyInput').value.trim() || '感謝讚美主，禱告已蒙應允！';
+        saveData();
+        closeModal();
+        renderPrayers();
+        showToast('🎉 已移入「已蒙神應允」見證庫！');
+      }
+    }
+
+    function openPrayerModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">🙏 新增代禱事項</h3>
+          <div>
+            <label class="block text-xs font-bold mb-1">代禱標題</label>
+            <input id="prTitle" type="text" placeholder="例如：為教會青年營會籌備禱告" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">守望狀態</label>
+            <select id="prStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
+              <option value="urgent">🔥 迫切守望中</option>
+              <option value="ongoing">🌿 持續代禱</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">代禱細節</label>
+            <textarea id="prDetail" rows="3" placeholder="寫下具體祈求方向..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="savePrayer()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">放上代禱牆</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function savePrayer() {
+      const title = document.getElementById('prTitle').value.trim();
+      const status = document.getElementById('prStatus').value;
+      const detail = document.getElementById('prDetail').value.trim();
+      if (!title) return showToast('請輸入代禱標題');
+      appData.prayers.unshift({ id: 'pr_' + Date.now(), title, status, date: new Date().toISOString().split('T')[0], detail, testimony: '' });
+      saveData();
+      closeModal();
+      renderPrayers();
+      showToast('🙏 已新增至代禱牆');
+    }
+
+    // ==================== 9. SERMON NOTES & QT SHARE ====================
+    let sermonSubTab = 'sermons';
+
+    function switchSermonSubTab(sub) {
+      sermonSubTab = sub;
+      document.getElementById('subTabSermonBtn').className = sub === 'sermons'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition';
+      document.getElementById('subTabQtBtn').className = sub === 'qt'
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-terracotta-500 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-white border border-oat-300 text-cocoa-900 transition';
+
+      document.getElementById('sermonSubView').classList.toggle('hidden', sub !== 'sermons');
+      document.getElementById('qtSubView').classList.toggle('hidden', sub !== 'qt');
+      renderSermonSection();
+    }
+
+    function renderSermonSection() {
+      document.getElementById('sermonCountBadge').textContent = appData.sermons.length;
+      document.getElementById('qtCountBadge').textContent = appData.qtShares.length;
+      const kw = (document.getElementById('sermonQtSearch')?.value || '').trim().toLowerCase();
+
+      let sList = appData.sermons;
+      if (kw) sList = sList.filter(s => (s.title + ' ' + s.verse + ' ' + s.outline).toLowerCase().includes(kw));
+
+      document.getElementById('sermonSubView').innerHTML = sList.map(s => `
+        <div class="clear-card border-l-8 border-l-navy-600 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-terracotta-500/15 text-terracotta-600 font-extrabold">${escapeHtml(s.type)}</span>
+              <span class="text-xs font-bold text-cocoa-700 ml-2">${escapeHtml(s.verse)} · ${s.date}</span>
+              <h3 class="serif text-lg sm:text-xl font-black text-cocoa-900 mt-1">${escapeHtml(s.title)}</h3>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="copyText(${JSON.stringify('【' + s.title + '】\n經文：' + s.verse + '\n\n' + s.outline)})" class="px-3.5 py-2 rounded-xl bg-oat-200 border border-oat-300 text-xs font-bold">📋 複製講章</button>
+              <button onclick="deleteItem('sermons', '${s.id}', renderSermonSection)" class="px-2 py-2 text-xs font-bold text-red-700">刪除</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-oat-100 border border-oat-300 text-sm sm:text-base text-cocoa-900 whitespace-pre-line leading-relaxed">${escapeHtml(s.outline)}</div>
+        </div>
+      `).join('') || `<div class="clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">目前沒有符合條件的講章筆記</div>`;
+
+      let qList = appData.qtShares;
+      if (kw) qList = qList.filter(q => (q.verseRef + ' ' + q.verseText + ' ' + q.reflection + ' ' + q.prayer).toLowerCase().includes(kw));
+
+      document.getElementById('qtSubView').innerHTML = qList.map(q => {
+        const formattedShare = `☕【今日 QT 靈修分享｜${q.verseRef}】\n📖「${q.verseText}」\n\n💡 亮光領受：\n${q.reflection}${q.prayer ? `\n\n🙏 回應禱告：\n${q.prayer}` : ''}`;
+        return `
+          <div class="clear-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3 border-t-8 border-t-honey-500">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="serif font-black text-base sm:text-lg text-terracotta-600">☕ ${escapeHtml(q.verseRef)}</span>
+                <span class="text-xs font-bold text-cocoa-700">${q.date}</span>
+              </div>
+              <div class="p-3 rounded-xl bg-oat-100 border border-oat-300 text-xs sm:text-sm text-cocoa-900 font-medium italic leading-relaxed">
+                「${escapeHtml(q.verseText)}」
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-cocoa-800 mb-1">💡 神對我說（亮光領受）</div>
+                <p class="text-sm text-cocoa-900 leading-relaxed whitespace-pre-line">${escapeHtml(q.reflection)}</p>
+              </div>
+              ${q.prayer ? `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950">
+                  <strong>🙏 回應禱告：</strong>${escapeHtml(q.prayer)}
+                </div>
+              ` : ''}
+            </div>
+            <div class="pt-3 border-t-2 border-oat-200 flex items-center justify-between">
+              <button onclick="copyText(${JSON.stringify(formattedShare)})" class="px-3.5 py-2 rounded-xl bg-honey-400 text-cocoa-900 text-xs font-extrabold transition">
+                📋 一鍵複製 QT 分享文
+              </button>
+              <div class="flex gap-3">
+                <button onclick="openQtModal('${q.id}')" class="text-xs font-bold text-cocoa-800 underline">編輯</button>
+                <button onclick="deleteItem('qtShares', '${q.id}', renderSermonSection)" class="text-xs font-bold text-red-700">刪除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') || `<div class="col-span-2 clear-card rounded-2xl p-8 text-center text-sm font-bold text-cocoa-700">還沒有 QT 分享紀錄，點擊上方「☕ 寫下今日 QT 分享」記錄今天的靈修領受吧！</div>`;
+    }
+
+    function openQtModal(editId) {
+      const q = editId ? appData.qtShares.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="serif text-lg font-black text-cocoa-900">${q ? '編輯 QT 靈修分享' : '☕ 寫下今日 QT 靈修分享'}</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-oat-200 font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">日期</label>
+              <input id="qtDate" type="date" value="${q ? q.date : new Date().toISOString().split('T')[0]}" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">今日 QT 經文出處</label>
+              <input id="qtRef" type="text" value="${q ? escapeHtml(q.verseRef) : ''}" placeholder="例如：詩篇 46:10" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">📖 抓住我心的經文（金句原文）</label>
+            <textarea id="qtVerseText" rows="2" placeholder="貼上今天最有感動的一兩節經文..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${q ? escapeHtml(q.verseText) : ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">💡 亮光與生活應用（分享給弟兄姊妹的話）</label>
+            <textarea id="qtReflection" rows="4" placeholder="神透過這段經文對你說了什麼？" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${q ? escapeHtml(q.reflection) : ''}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">🙏 回應禱告（選填）</label>
+            <textarea id="qtPrayer" rows="2" placeholder="寫下一段簡短的回應禱告..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">${q ? escapeHtml(q.prayer) : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveQtShare('${editId || ''}')" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存 QT 分享</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveQtShare(editId) {
+      const date = document.getElementById('qtDate').value;
+      const verseRef = document.getElementById('qtRef').value.trim();
+      const verseText = document.getElementById('qtVerseText').value.trim();
+      const reflection = document.getElementById('qtReflection').value.trim();
+      const prayer = document.getElementById('qtPrayer').value.trim();
+
+      if (!verseRef || !reflection) return showToast('請填寫經文出處與亮光領受');
+
+      if (editId) {
+        const idx = appData.qtShares.findIndex(x => x.id === editId);
+        if (idx !== -1) appData.qtShares[idx] = { ...appData.qtShares[idx], date, verseRef, verseText, reflection, prayer };
+      } else {
+        appData.qtShares.unshift({ id: 'qt_' + Date.now(), date, verseRef, verseText, reflection, prayer });
+      }
+      saveData();
+      closeModal();
+      switchSermonSubTab('qt');
+      showToast('☕ 已儲存今日 QT 靈修分享！');
+    }
+
+    function openSermonModal() {
+      const medOptions = appData.meditations.map(m => `<button type="button" onclick="insertSermonSnippet('【默想亮光｜${escapeAttr(m.ref)}】${escapeAttr(m.insight)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-oat-300 text-xs font-bold text-left truncate max-w-full">✨ ${escapeHtml(m.title)}</button>`).join('');
+      const qtOptions = appData.qtShares.map(q => `<button type="button" onclick="insertSermonSnippet('【QT 領受｜${escapeAttr(q.verseRef)}】${escapeAttr(q.reflection)}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-oat-300 text-xs font-bold text-left truncate max-w-full">☕ ${escapeHtml(q.verseRef)}</button>`).join('');
+      const ansOptions = appData.prayers.filter(p => p.status === 'answered').map(p => `<button type="button" onclick="insertSermonSnippet('【見證分享】${escapeAttr(p.title)}：${escapeAttr(p.testimony)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-xs font-bold text-left truncate max-w-full">🎉 ${escapeHtml(p.title)}</button>`).join('');
+
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">🎙️ 撰寫講章 / 聽道筆記</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">講題名稱</label>
+              <input id="serTitle" type="text" placeholder="輸入講題..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">信息類型</label>
+              <select id="serType" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm font-bold">
+                <option value="主日講章">主日講章</option>
+                <option value="小組信息分享">小組信息分享</option>
+                <option value="聽道筆記">聽道筆記</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">核心經文</label>
+            <input id="serVerse" type="text" placeholder="例如：希伯來書 11:1-6" class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm">
+          </div>
+          <div class="p-3 rounded-xl bg-oat-100 border-2 border-oat-300 space-y-2">
+            <div class="text-xs font-extrabold text-cocoa-900">💡 點擊一鍵插入過去的默想、QT 領受與見證：</div>
+            <div class="flex flex-wrap gap-1.5">${medOptions}${qtOptions}${ansOptions || ''}</div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">信息大綱與內容</label>
+            <textarea id="serOutline" rows="6" placeholder="撰寫破題、大綱與呼召..." class="w-full px-3.5 py-2.5 rounded-xl bg-oat-100 border-2 border-oat-300 text-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-oat-200 text-xs font-bold">取消</button>
+            <button onclick="saveSermon()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">儲存講章</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function insertSermonSnippet(txt) {
+      const ta = document.getElementById('serOutline');
+      ta.value += (ta.value ? '\n\n' : '') + txt;
+      showToast('已插入靈感素材');
+    }
+
+    function saveSermon() {
+      const title = document.getElementById('serTitle').value.trim();
+      const type = document.getElementById('serType').value;
+      const verse = document.getElementById('serVerse').value.trim();
+      const outline = document.getElementById('serOutline').value.trim();
+      if (!title) return showToast('請輸入講題名稱');
+      appData.sermons.unshift({ id: 's_' + Date.now(), title, type, date: new Date().toISOString().split('T')[0], verse, outline });
+      saveData();
+      closeModal();
+      switchSermonSubTab('sermons');
+      showToast('🎙️ 已儲存講道筆記');
+    }
+
+    // ==================== DATA BACKUP & HELPERS ====================
+    function openDataModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="serif text-lg font-black text-cocoa-900">💾 資料備份與管理</h3>
+          <p class="text-xs sm:text-sm text-cocoa-800 leading-relaxed">你的所有紀錄目前安全儲存在本機瀏覽器中。建議定期下載 JSON 備份檔，換手機或電腦時可隨時匯入還原。</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportData()" class="px-4 py-2.5 rounded-xl bg-sage-500 text-white text-xs font-bold">⬇️ 下載完整備份 (.json)</button>
+            <label class="px-4 py-2.5 rounded-xl bg-oat-200 border border-oat-300 text-cocoa-900 text-xs font-bold cursor-pointer">
+              ⬆️ 匯入備份還原
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+            </label>
+          </div>
+          <div class="pt-3 border-t border-oat-200 flex justify-between items-center">
+            <button onclick="clearDemoData()" class="text-xs font-bold text-red-700 underline">清空所有示範資料</button>
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">關閉</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `屬靈工作台備份_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          appData = JSON.parse(ev.target.result);
+          saveData();
+          closeModal();
+          renderDashboard();
+          showToast('✅ 備份資料還原成功！');
+        } catch {
+          showToast('❌ 檔案格式不正確');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearDemoData() {
+      if (!confirm('確定要清空所有資料並從空白工作台開始嗎？建議先下載備份檔。')) return;
+      appData.moodLogs = [];
+      appData.memorize = [];
+      appData.meditations = [];
+      appData.breakthroughs = [];
+      appData.pastoral = [];
+      appData.pastoralPhotos = [];
+      appData.prayers = [];
+      appData.sermons = [];
+      appData.qtShares = [];
+      saveData();
+      closeModal();
+      renderDashboard();
+      showToast('✨ 已清空資料，祝福你全新的屬靈旅程！');
+    }
+
+    function deleteItem(collection, id, rerenderFn) {
+      if (!confirm('確定要刪除這筆紀錄嗎？')) return;
+      appData[collection] = appData[collection].filter(x => x.id !== id);
+      saveData();
+      rerenderFn();
+      showToast('已刪除');
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast('📋 已複製到剪貼簿！'));
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      const bd = document.getElementById('modalBackdrop');
+      bd.classList.remove('hidden');
+      bd.classList.add('flex');
+    }
+
+    function closeModal() {
+      const bd = document.getElementById('modalBackdrop');
+      bd.classList.add('hidden');
+      bd.classList.remove('flex');
+    }
+
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'").replace(/\n/g, '\\n');
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>
